@@ -1,9 +1,12 @@
 # 05 — Project Documentation
 
-Complete technical references and visual setup guides for the graduation project.
+Technical references, setup guides, and team contribution notes for the graduation project.
 
 | File | Description |
 |---|---|
-| `UK_Railway_Data_Model_Reference.docx` | Concise reference documenting the Star Schema tables, keys, and all 11 relationships. |
-| `UK_Railway_DAX_Measures_Reference.docx` | Readable documentation of all 17 core DAX measures used across the dashboard. |
-| `UK_Railway_LiquidGlass_Setup_Guide.docx` | Illustrated step-by-step setup guide with real screenshots, Power BI formatting paths, and exact `1920 × 1080` coordinates for every visual. |
+| `UK_Railway_Data_Model_Reference.docx` | Reference documenting the Star Schema tables, keys, and relationships. |
+| `UK_Railway_DAX_Measures_Reference.docx` | Documentation of the core DAX measures used across the dashboard. |
+| `UK_Railway_LiquidGlass_Setup_Guide.docx` | Illustrated Power BI setup guide with formatting paths and visual layout coordinates. |
+| `TEAM_CONTRIBUTIONS.md` | Team roles and contribution summary based on the team lead's provided assignments. |
+
+See also `../06_Screenshots/` for the dashboard screenshot index and visual evidence.
