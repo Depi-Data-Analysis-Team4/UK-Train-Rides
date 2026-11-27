@@ -12,6 +12,10 @@
 <a href="05_Documentation/"><img src="assets/badges/badge_dax.svg" alt="DAX" /></a>&nbsp;
 <a href="05_Documentation/"><img src="assets/badges/badge_depi.svg" alt="DEPI" /></a>
 
+<br/>
+
+<a href="https://depi-data-analysis-team4.github.io/UK-Train-Rides/"><img src="assets/badges/launch_live_demo.svg" alt="Launch Live Interactive Dashboard" /></a>
+
 [Overview](#overview) · [Team & Roles](#team-members--roles) · [Architecture](#end-to-end-architecture) · [KPIs](#executive-kpi-snapshot) · [Dashboard Gallery](#dashboard-gallery) · [Design System](#midnight-liquid-glass-design-system) · [Project Files](#project-files--repository-tree)
 
 </div>
@@ -22,21 +26,27 @@
 
 An end-to-end Business Intelligence and Data Analytics solution analyzing **31,653 UK National Rail ticket transactions** (journey dates Jan–Apr 2024, advance purchases from Dec 2023) across **31 standardized British stations**.
 
-The project spans the complete analytics lifecycle — from raw data cleaning and SQL Server relational warehousing through semantic DAX modeling to a fully custom **Midnight Liquid Glass** Power BI dashboard built with **31 bespoke Deneb visual specifications** (22 Vega + 9 Vega-Lite), interactive cross-page navigation, Station Deep-Dive Drill-Through, a custom hover tooltip, and a standalone [Interactive Web Preview](03_PowerBI_Dashboard/Interactive_Web_Preview.html).
+The project spans the complete analytics lifecycle — from raw data cleaning and SQL Server relational warehousing through semantic DAX modeling to a fully custom **Midnight Liquid Glass** Power BI dashboard built with **31 bespoke Deneb visual specifications** (22 Vega + 9 Vega-Lite), interactive cross-page navigation, Station Deep-Dive Drill-Through, a custom hover tooltip, and a [Live Interactive Dashboard](https://depi-data-analysis-team4.github.io/UK-Train-Rides/).
 
 ---
 
 ## Team Members & Roles
 
+<div align="center">
+
+<img src="assets/badges/instructor_spotlight.svg" alt="Course Instructor: Eng. Mohamed Ahmed Saad — DEPI Data Analytics Track" />
+
+</div>
+
+<br/>
+
 | Member | Role | Responsibilities |
 |---|---|---|
-| **Hessin Taha** | **Team Leader** · Visualization & Dashboard Engineering · SQL Co-Lead | Designed the Midnight Liquid Glass UI and Power BI theme, authored all 31 Deneb Vega/Vega-Lite specs, assembled the full report with interactive navigation, Drill-Through, Tooltip, HTML preview, and co-led SQL Server engineering |
+| **Hessin Taha** | **Team Leader** · Visualization & Dashboard Engineering · SQL Co-Lead | Designed the Midnight Liquid Glass UI and Power BI theme, authored all 31 Deneb Vega/Vega-Lite specs, assembled the full report with interactive navigation, Drill-Through, Tooltip, live web dashboard, and co-led SQL Server engineering |
 | **Salma Sameh** | Data Cleaning & Preparation | Raw data profiling, missing-value handling, station and delay-reason normalization, clean CSV preparation |
 | **Ganna Amir** | DAX Modeling & Documentation | Authored and validated the 17 core DAX measures, semantic model KPIs, and project reference documentation |
 | **Yassin Athula** | SQL Server & Star Schema Engineering | Collaborated with Hessin Taha to build `DepiTrainUKTeam4`, Star Schema tables, 11 Foreign Keys, and SQL validation scripts |
 | **Ziad Emam** | Team Member | Analytical support, QA review, and presentation support |
-
-**Course Instructor:** **Eng. Mohamed Ahmed Saad** — DEPI Data Analytics Track
 
 ---
 
@@ -234,14 +244,15 @@ UK-Train-Rides/
 │   ├── Visual_Identity_and_Design_System.md
 │   └── README.md
 ├── assets/
-│   ├── badges/                             # Local SVG badges & color swatches
+│   ├── badges/                             # Local SVG badges, buttons & color swatches
 │   └── screenshots/                        # Dashboard screenshots
+├── index.html                              # GitHub Pages live interactive dashboard
 └── README.md
 ```
 
 | Folder | Quick Link |
 |---|---|
 | Data & Warehouse | [`01_Dataset_CSV/`](01_Dataset_CSV/) · [`02_SQL_Server_Database/`](02_SQL_Server_Database/) |
-| BI Report & Preview | [`03_PowerBI_Dashboard/`](03_PowerBI_Dashboard/) · [`Interactive_Web_Preview.html`](03_PowerBI_Dashboard/Interactive_Web_Preview.html) |
+| BI Report & Live Demo | [`03_PowerBI_Dashboard/`](03_PowerBI_Dashboard/) · [Live Interactive Dashboard (GitHub Pages)](https://depi-data-analysis-team4.github.io/UK-Train-Rides/) |
 | Visual System & Specs | [`04_Design_Assets_and_Deneb_Specs/`](04_Design_Assets_and_Deneb_Specs/) · [`Visual_Identity_and_Design_System.md`](05_Documentation/Visual_Identity_and_Design_System.md) |
 | Technical Guides | [`Data_Model_Reference.docx`](05_Documentation/UK_Railway_Data_Model_Reference.docx) · [`DAX_Measures_Reference.docx`](05_Documentation/UK_Railway_DAX_Measures_Reference.docx) · [`LiquidGlass_Setup_Guide.docx`](05_Documentation/UK_Railway_LiquidGlass_Setup_Guide.docx) |
