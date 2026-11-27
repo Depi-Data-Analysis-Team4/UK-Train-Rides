@@ -1,0 +1,155 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Railcard Segment Revenue (All Railcard Names Supported \u2014 Dark Liquid Glass)",
+  "width": "container",
+  "height": "container",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 10,
+    "left": 6,
+    "bottom": 8,
+    "right": 66
+  },
+  "background": "transparent",
+  "config": {
+    "font": "Segoe UI",
+    "background": "transparent",
+    "view": {
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#CBD5E1",
+      "titleColor": "#CBD5E1",
+      "labelFontSize": 12.5,
+      "titleFontSize": 12.5,
+      "titleFontWeight": 600,
+      "domainColor": "rgba(255,255,255,0.18)",
+      "tickColor": "rgba(255,255,255,0.18)",
+      "grid": false
+    }
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "filter": "isValid(datum.Railcard) && isValid(datum['Recorded Ticket Sales'])"
+    },
+    {
+      "calculate": "toNumber(datum['Recorded Ticket Sales'])",
+      "as": "sales"
+    },
+    {
+      "window": [
+        {
+          "op": "rank",
+          "as": "rk"
+        }
+      ],
+      "sort": [
+        {
+          "field": "sales",
+          "order": "descending"
+        }
+      ]
+    },
+    {
+      "calculate": "'\u00a3' + format(datum.sales, ',.0f')",
+      "as": "salesLbl"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "Railcard",
+      "type": "nominal",
+      "sort": {
+        "field": "sales",
+        "op": "max",
+        "order": "descending"
+      },
+      "axis": {
+        "title": null,
+        "labelFontWeight": 700,
+        "labelColor": "#F8FAFC",
+        "labelPadding": 8
+      }
+    },
+    "x": {
+      "field": "sales",
+      "type": "quantitative",
+      "axis": {
+        "title": "Recorded Ticket Sales (\u00a3)",
+        "labelExpr": "'\u00a3' + format(datum.value, '~s')",
+        "tickCount": 4
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 6,
+        "height": {
+          "band": 0.58
+        }
+      },
+      "encoding": {
+        "color": {
+          "field": "rk",
+          "type": "ordinal",
+          "scale": {
+            "domain": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "range": [
+              "#38BDF8",
+              "#818CF8",
+              "#FB923C",
+              "#34D399",
+              "#F43F5E"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "Railcard",
+            "title": "Railcard"
+          },
+          {
+            "field": "salesLbl",
+            "title": "Recorded Sales"
+          },
+          {
+            "field": "Total Tickets",
+            "title": "Total Tickets",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 12.5,
+        "fontWeight": 700,
+        "color": "#F8FAFC"
+      },
+      "encoding": {
+        "text": {
+          "field": "salesLbl",
+          "type": "nominal"
+        }
+      }
+    }
+  ]
+}

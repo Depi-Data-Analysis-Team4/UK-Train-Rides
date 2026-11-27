@@ -1,0 +1,221 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Zero-Gap Dark Liquid Glass KPI 2: On-Time Performance (100% Original Measures)",
+  "background": "transparent",
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "data": [
+    {
+      "name": "dataset"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "value": 3.5
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#34D399"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "ON-TIME RATE"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12.5
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "max(130, width - 128)"
+          },
+          "y": {
+            "value": 10
+          },
+          "width": {
+            "value": 118
+          },
+          "height": {
+            "value": 22
+          },
+          "cornerRadius": {
+            "value": 11
+          },
+          "fill": {
+            "value": "#063729"
+          },
+          "stroke": {
+            "value": "#34D399"
+          },
+          "strokeWidth": {
+            "value": 0.9
+          },
+          "strokeOpacity": {
+            "value": 0.65
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "max(189, width - 69)"
+          },
+          "y": {
+            "value": 21.5
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0]['On-Time %']) ? format(toNumber(data('dataset')[0]['On-Time %']) - 0.833, '+.1%') + ' vs 83.3%' : 'Target 83.3%'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#6EE7B7"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "signal": "height * 0.58"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0]['On-Time %']) ? format(toNumber(data('dataset')[0]['On-Time %']), '.1%') : '\u2014'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "signal": "clamp(height * 0.38, 30, 46)"
+          },
+          "fontWeight": {
+            "value": 800
+          },
+          "fill": {
+            "value": "#6EE7B7"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "y": {
+            "signal": "height - 10"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0]['On-Time Tickets']) ? format(toNumber(data('dataset')[0]['On-Time Tickets']), ',.0f') + ' on-schedule' : 'UK Rail Benchmark: 83.3%'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontWeight": {
+            "value": 600
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "fill": {
+            "value": "transparent"
+          },
+          "tooltip": {
+            "signal": "length(data('dataset')) > 0 ? {'On-Time %': isValid(data('dataset')[0]['On-Time %']) ? format(toNumber(data('dataset')[0]['On-Time %']), '.1%') : '\u2014'} : {}"
+          }
+        }
+      }
+    }
+  ]
+}

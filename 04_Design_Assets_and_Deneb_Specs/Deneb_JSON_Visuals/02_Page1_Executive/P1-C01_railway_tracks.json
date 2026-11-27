@@ -1,0 +1,1085 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Aerodynamic British High-Speed Express Train (LNER Azuma Style) on Full-Width Railway Tracks",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 4,
+    "left": 4,
+    "bottom": 4,
+    "right": 6
+  },
+  "signals": [
+    {
+      "name": "leftMargin",
+      "update": "clamp(width * 0.25, 162, 182)"
+    },
+    {
+      "name": "rightMargin",
+      "update": "54"
+    },
+    {
+      "name": "topMargin",
+      "update": "26"
+    },
+    {
+      "name": "trainLen",
+      "value": 74
+    },
+    {
+      "name": "hoverStation",
+      "value": null,
+      "on": [
+        {
+          "events": "@trackHit:mouseover",
+          "update": "datum.StationName"
+        },
+        {
+          "events": "@trackHit:mouseout",
+          "update": "null"
+        }
+      ]
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "cleanData",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.StationName) && isValid(datum.TicketClass) && isValid(datum['Total Tickets']) && toNumber(datum['Total Tickets']) > 0"
+        },
+        {
+          "type": "formula",
+          "as": "val",
+          "expr": "toNumber(datum['Total Tickets'])"
+        }
+      ]
+    },
+    {
+      "name": "stationTotals",
+      "source": "cleanData",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "StationName"
+          ],
+          "fields": [
+            "val"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "stationTotal"
+          ]
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "stationTotal",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rank"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.rank <= 5"
+        }
+      ]
+    },
+    {
+      "name": "topData",
+      "source": "cleanData",
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "stationTotals",
+          "key": "StationName",
+          "fields": [
+            "StationName"
+          ],
+          "values": [
+            "stationTotal",
+            "rank"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "isValid(datum.rank)"
+        },
+        {
+          "type": "formula",
+          "as": "sharePct",
+          "expr": "datum.stationTotal > 0 ? datum.val / datum.stationTotal : 0"
+        }
+      ]
+    },
+    {
+      "name": "sleepers",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": 90,
+          "step": 1,
+          "as": "idx"
+        }
+      ]
+    },
+    {
+      "name": "legendItems",
+      "values": [
+        {
+          "label": "Standard Class",
+          "color": "#38BDF8",
+          "xOff": 0
+        },
+        {
+          "label": "First Class",
+          "color": "#FB923C",
+          "xOff": 144
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "yStation",
+      "type": "band",
+      "domain": {
+        "data": "stationTotals",
+        "field": "StationName",
+        "sort": {
+          "field": "rank",
+          "order": "ascending"
+        }
+      },
+      "range": [
+        {
+          "signal": "topMargin"
+        },
+        {
+          "signal": "min(height - 4, topMargin + max(1, length(data('stationTotals'))) * 68)"
+        }
+      ],
+      "paddingInner": 0.16,
+      "paddingOuter": 0.03
+    },
+    {
+      "name": "yClass",
+      "type": "band",
+      "domain": [
+        "Standard",
+        "First Class"
+      ],
+      "range": [
+        0,
+        {
+          "signal": "bandwidth('yStation')"
+        }
+      ],
+      "paddingInner": 0.15,
+      "paddingOuter": 0.03
+    },
+    {
+      "name": "xScale",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(100, (extent(pluck(data('topData'), 'val'))[1] || 100))"
+        }
+      ],
+      "range": [
+        {
+          "signal": "leftMargin + 20"
+        },
+        {
+          "signal": "width - rightMargin"
+        }
+      ],
+      "zero": true,
+      "nice": false
+    },
+    {
+      "name": "colorSeries",
+      "type": "ordinal",
+      "domain": [
+        "Standard",
+        "First Class"
+      ],
+      "range": [
+        "#38BDF8",
+        "#FB923C"
+      ]
+    },
+    {
+      "name": "colorDeep",
+      "type": "ordinal",
+      "domain": [
+        "Standard",
+        "First Class"
+      ],
+      "range": [
+        "#0284C7",
+        "#EA580C"
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "from": {
+        "data": "legendItems"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "4 + datum.xOff"
+          },
+          "y": {
+            "value": 2
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 3
+              },
+              "width": {
+                "value": 16
+              },
+              "height": {
+                "value": 10
+              },
+              "cornerRadius": {
+                "value": 3
+              },
+              "fill": {
+                "signal": "parent.color"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 22
+              },
+              "y": {
+                "value": 12.5
+              },
+              "text": {
+                "signal": "parent.label"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 12.5
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#E2E8F0"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "stationTotals"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "x2": {
+            "signal": "width"
+          },
+          "y": {
+            "signal": "scale('yStation', datum.StationName) - 2"
+          },
+          "height": {
+            "signal": "bandwidth('yStation') + 4"
+          },
+          "cornerRadius": {
+            "value": 10
+          },
+          "fill": {
+            "signal": "datum.rank % 2 == 1 ? 'rgba(255,255,255,0.03)' : 'transparent'"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "leftMargin"
+          },
+          "y": {
+            "signal": "topMargin - 2"
+          },
+          "y2": {
+            "signal": "min(height - 4, topMargin + max(1, length(data('stationTotals'))) * 68)"
+          },
+          "stroke": {
+            "value": "rgba(148,163,184,0.32)"
+          },
+          "strokeWidth": {
+            "value": 1.4
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "stationTotals"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 6
+          },
+          "y": {
+            "signal": "scale('yStation', datum.StationName) + bandwidth('yStation') * 0.35"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "StationName"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "signal": "hoverStation == datum.StationName ? '#38BDF8' : '#F8FAFC'"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "stationTotals"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 6
+          },
+          "y": {
+            "signal": "scale('yStation', datum.StationName) + bandwidth('yStation') * 0.69"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(datum.stationTotal, ',.0f') + ' tickets'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "from": {
+        "data": "topData"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "signal": "scale('yStation', datum.StationName) + scale('yClass', datum.TicketClass)"
+          },
+          "height": {
+            "signal": "bandwidth('yClass')"
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "leftMargin + 1"
+              },
+              "x2": {
+                "signal": "max(leftMargin + 18, scale('xScale', parent.val) - trainLen + 6)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 7"
+              },
+              "height": {
+                "value": 14
+              },
+              "fill": {
+                "value": "rgba(15, 23, 42, 0.55)"
+              },
+              "cornerRadius": {
+                "value": 2
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "from": {
+            "data": "sleepers"
+          },
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "min(leftMargin + 3 + datum.idx * 6.5, max(leftMargin + 3, scale('xScale', parent.val) - trainLen + 4))"
+              },
+              "width": {
+                "value": 2.4
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 7.5"
+              },
+              "height": {
+                "value": 15
+              },
+              "fill": {
+                "value": "#94A3B8"
+              },
+              "fillOpacity": {
+                "signal": "(leftMargin + 3 + datum.idx * 6.5) < (scale('xScale', parent.val) - trainLen + 4) ? 0.55 : 0"
+              },
+              "cornerRadius": {
+                "value": 0.6
+              }
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "leftMargin"
+              },
+              "x2": {
+                "signal": "max(leftMargin + 18, scale('xScale', parent.val) - trainLen + 6)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 4.6"
+              },
+              "stroke": {
+                "value": "#CBD5E1"
+              },
+              "strokeWidth": {
+                "value": 1.6
+              }
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "leftMargin"
+              },
+              "x2": {
+                "signal": "max(leftMargin + 18, scale('xScale', parent.val) - trainLen + 6)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 4.6"
+              },
+              "stroke": {
+                "value": "#CBD5E1"
+              },
+              "strokeWidth": {
+                "value": 1.6
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "leftMargin"
+              },
+              "x2": {
+                "signal": "max(leftMargin + 18, scale('xScale', parent.val) - trainLen + 6)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 1.7"
+              },
+              "height": {
+                "value": 3.4
+              },
+              "fill": {
+                "signal": "scale('colorSeries', parent.TicketClass)"
+              },
+              "cornerRadius": {
+                "value": 1.2
+              }
+            }
+          }
+        },
+        {
+          "type": "path",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 11.2"
+              },
+              "path": {
+                "value": "M 13 4.2 L 19 0.8 L 28 0.8 M 19 4.2 L 24 0.8 M 22 0.8 L 26 0.8"
+              },
+              "stroke": {
+                "value": "#E2E8F0"
+              },
+              "strokeWidth": {
+                "value": 1.15
+              },
+              "fill": {
+                "value": null
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 6"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 6.2"
+              },
+              "width": {
+                "value": 15
+              },
+              "height": {
+                "value": 2.4
+              },
+              "fill": {
+                "value": "#334155"
+              },
+              "cornerRadius": {
+                "value": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 46"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 6.2"
+              },
+              "width": {
+                "value": 16
+              },
+              "height": {
+                "value": 2.4
+              },
+              "fill": {
+                "value": "#334155"
+              },
+              "cornerRadius": {
+                "value": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 10"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 8.0"
+              },
+              "size": {
+                "value": 15
+              },
+              "fill": {
+                "value": "#0F172A"
+              },
+              "stroke": {
+                "value": "#CBD5E1"
+              },
+              "strokeWidth": {
+                "value": 1.1
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 17"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 8.0"
+              },
+              "size": {
+                "value": 15
+              },
+              "fill": {
+                "value": "#0F172A"
+              },
+              "stroke": {
+                "value": "#CBD5E1"
+              },
+              "strokeWidth": {
+                "value": 1.1
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 50"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 8.0"
+              },
+              "size": {
+                "value": 15
+              },
+              "fill": {
+                "value": "#0F172A"
+              },
+              "stroke": {
+                "value": "#CBD5E1"
+              },
+              "strokeWidth": {
+                "value": 1.1
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 58"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 8.0"
+              },
+              "size": {
+                "value": 15
+              },
+              "fill": {
+                "value": "#0F172A"
+              },
+              "stroke": {
+                "value": "#CBD5E1"
+              },
+              "strokeWidth": {
+                "value": 1.1
+              }
+            }
+          }
+        },
+        {
+          "type": "path",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 7.0"
+              },
+              "path": {
+                "value": "M 0 3.0 C 0 1.2 1.5 0 3.5 0 L 47 0 C 56 0 65.5 3.6 72.5 9.8 C 74.2 11.4 73.6 14.0 70.5 14.2 L 2.2 14.2 C 0.8 14.2 0 13.2 0 11.8 Z"
+              },
+              "fill": {
+                "value": "#F1F5F9"
+              },
+              "stroke": {
+                "value": "#94A3B8"
+              },
+              "strokeWidth": {
+                "value": 0.9
+              }
+            }
+          }
+        },
+        {
+          "type": "path",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 7.0"
+              },
+              "path": {
+                "value": "M 1.0 2.4 C 1.0 1.1 2.0 0.4 3.5 0.4 L 47 0.4 C 52.5 0.4 58.5 1.8 63.5 4.2 L 1.0 4.2 Z"
+              },
+              "fill": {
+                "signal": "scale('colorSeries', parent.TicketClass)"
+              }
+            }
+          }
+        },
+        {
+          "type": "path",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 7.0"
+              },
+              "path": {
+                "value": "M 0.6 9.8 L 68.5 9.8 L 71.2 11.8 C 72.0 12.8 71.5 13.8 69.8 13.8 L 2.0 13.8 C 0.9 13.8 0.6 13.0 0.6 12.0 Z"
+              },
+              "fill": {
+                "signal": "scale('colorSeries', parent.TicketClass)"
+              }
+            }
+          }
+        },
+        {
+          "type": "path",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 7.0"
+              },
+              "path": {
+                "value": "M 67.2 7.2 C 69.6 8.3 71.5 9.5 72.8 11.2 C 73.5 12.2 73.0 13.6 70.6 13.8 L 66.8 13.8 Z"
+              },
+              "fill": {
+                "value": "#FACC15"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 4"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 2.0"
+              },
+              "width": {
+                "value": 41
+              },
+              "height": {
+                "value": 3.8
+              },
+              "cornerRadius": {
+                "value": 1.2
+              },
+              "fill": {
+                "value": "#0F172A"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 13.5"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 2.0"
+              },
+              "width": {
+                "value": 1.4
+              },
+              "height": {
+                "value": 3.8
+              },
+              "fill": {
+                "value": "#E2E8F0"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 24.0"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 2.0"
+              },
+              "width": {
+                "value": 1.4
+              },
+              "height": {
+                "value": 3.8
+              },
+              "fill": {
+                "value": "#E2E8F0"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 34.5"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 2.0"
+              },
+              "width": {
+                "value": 1.4
+              },
+              "height": {
+                "value": 3.8
+              },
+              "fill": {
+                "value": "#E2E8F0"
+              }
+            }
+          }
+        },
+        {
+          "type": "path",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 7.0"
+              },
+              "path": {
+                "value": "M 48.0 3.8 L 56.8 3.8 C 61.5 4.6 65.2 6.6 67.2 8.8 L 48.0 8.8 Z"
+              },
+              "fill": {
+                "value": "#0F172A"
+              },
+              "stroke": {
+                "value": "#38BDF8"
+              },
+              "strokeWidth": {
+                "value": 0.4
+              }
+            }
+          }
+        },
+        {
+          "type": "symbol",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 71.5"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 4.4"
+              },
+              "size": {
+                "value": 10
+              },
+              "fill": {
+                "value": "#FEF08A"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen) + 34.5"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 2.0"
+              },
+              "width": {
+                "value": 1.4
+              },
+              "height": {
+                "value": 3.8
+              },
+              "fill": {
+                "value": "#E2E8F0"
+              }
+            }
+          }
+        },
+        {
+          "type": "path",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + 4, scale('xScale', parent.val) - trainLen)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) - 7.0"
+              },
+              "path": {
+                "value": "M 48.0 3.8 L 56.8 3.8 C 61.5 4.6 65.2 6.6 67.2 8.8 L 48.0 8.8 Z"
+              },
+              "fill": {
+                "value": "#0F172A"
+              },
+              "stroke": {
+                "value": "#38BDF8"
+              },
+              "strokeWidth": {
+                "value": 0.4
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(leftMargin + trainLen + 10, scale('xScale', parent.val) + 8)"
+              },
+              "y": {
+                "signal": "(bandwidth('yClass') / 2) + 1"
+              },
+              "align": {
+                "value": "left"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "format(parent.val, ',.0f')"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 11.5
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#F8FAFC"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "name": "trackHit",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "leftMargin"
+              },
+              "x2": {
+                "signal": "width - 4"
+              },
+              "y": {
+                "value": 0
+              },
+              "height": {
+                "signal": "bandwidth('yClass')"
+              },
+              "fill": {
+                "value": "transparent"
+              },
+              "tooltip": {
+                "signal": "{'Station': parent.StationName, 'Class': parent.TicketClass, 'Tickets': format(parent.val, ',.0f')}"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

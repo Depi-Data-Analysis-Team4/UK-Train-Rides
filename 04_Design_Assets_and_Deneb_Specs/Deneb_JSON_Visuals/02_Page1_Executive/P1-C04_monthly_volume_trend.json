@@ -1,0 +1,405 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Monthly Railway Route Timeline: Passenger Volume Ribbon with Station-Stop Nodes & Revenue Callouts (Live Power BI Deneb Spec)",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 14,
+    "left": 14,
+    "bottom": 10,
+    "right": 14
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "months",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.MonthName) && isValid(datum['Total Tickets'])"
+        },
+        {
+          "type": "formula",
+          "as": "ord",
+          "expr": "isValid(datum.MonthNumber) ? toNumber(datum.MonthNumber) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "tkt",
+          "expr": "toNumber(datum['Total Tickets'])"
+        },
+        {
+          "type": "formula",
+          "as": "rev",
+          "expr": "isValid(datum['Recorded Ticket Sales']) ? toNumber(datum['Recorded Ticket Sales']) : 0"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "ord",
+            "order": "ascending"
+          }
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "point",
+      "domain": {
+        "data": "months",
+        "field": "MonthName"
+      },
+      "range": [
+        48,
+        {
+          "signal": "width - 36"
+        }
+      ],
+      "padding": 0.4
+    },
+    {
+      "name": "y",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(100, (extent(pluck(data('months'), 'tkt'))[1] || 100) * 1.28)"
+        }
+      ],
+      "range": [
+        {
+          "signal": "height - 56"
+        },
+        20
+      ],
+      "nice": true
+    }
+  ],
+  "axes": [
+    {
+      "orient": "left",
+      "scale": "y",
+      "offset": -48,
+      "tickCount": 4,
+      "grid": false,
+      "gridColor": "#1E293B",
+      "labelColor": "#94A3B8",
+      "domainColor": "#1E293B",
+      "format": ",.0f",
+      "tickColor": "#1E293B"
+    }
+  ],
+  "marks": [
+    {
+      "type": "area",
+      "from": {
+        "data": "months"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "MonthName"
+          },
+          "y": {
+            "scale": "y",
+            "field": "tkt"
+          },
+          "y2": {
+            "signal": "height - 56"
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "fill": {
+            "value": {
+              "gradient": "linear",
+              "x1": 0,
+              "y1": 0,
+              "x2": 0,
+              "y2": 1,
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "#38BDF8"
+                },
+                {
+                  "offset": 1,
+                  "color": "#0B1120"
+                }
+              ]
+            }
+          },
+          "opacity": {
+            "value": 0.35
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "months"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "MonthName"
+          },
+          "y": {
+            "scale": "y",
+            "field": "tkt"
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "stroke": {
+            "value": "#38BDF8"
+          },
+          "strokeWidth": {
+            "value": 3.5
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {
+        "data": "months"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "MonthName"
+          },
+          "y": {
+            "scale": "y",
+            "field": "tkt"
+          },
+          "y2": {
+            "signal": "height - 56"
+          },
+          "stroke": {
+            "value": "#334155"
+          },
+          "strokeWidth": {
+            "value": 1.2
+          },
+          "strokeDash": {
+            "value": [
+              3,
+              3
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 48
+          },
+          "x2": {
+            "signal": "width - 16"
+          },
+          "y": {
+            "signal": "height - 56"
+          },
+          "stroke": {
+            "value": "#CBD5E1"
+          },
+          "strokeWidth": {
+            "value": 2.5
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "months"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "MonthName"
+          },
+          "y": {
+            "scale": "y",
+            "field": "tkt"
+          },
+          "size": {
+            "value": 200
+          },
+          "fill": {
+            "value": "#0B1120"
+          },
+          "stroke": {
+            "value": "#38BDF8"
+          },
+          "strokeWidth": {
+            "value": 3.5
+          },
+          "tooltip": {
+            "signal": "{'Month': datum.MonthName, 'Total Tickets': format(datum.tkt, ',.0f'), 'Recorded Ticket Sales': '\u00a3' + format(datum.rev, ',.0f')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "months"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "MonthName"
+          },
+          "y": {
+            "signal": "scale('y', datum.tkt) - 14"
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "format(datum.tkt, ',.0f')"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.8
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#F8FAFC"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "months"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "MonthName"
+          },
+          "y": {
+            "signal": "height - 38"
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "field": "MonthName"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.8
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#F8FAFC"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "months"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.MonthName) - 28"
+          },
+          "y": {
+            "signal": "height - 30"
+          },
+          "width": {
+            "value": 56
+          },
+          "height": {
+            "value": 18
+          },
+          "cornerRadius": {
+            "value": 9
+          },
+          "fill": {
+            "value": "rgba(251,146,60,0.16)"
+          },
+          "stroke": {
+            "value": "#FB923C"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "months"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "MonthName"
+          },
+          "y": {
+            "signal": "height - 20.5"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "'\u00a3' + format(datum.rev / 1000, '.0f') + 'K'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12.0
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#FB923C"
+          }
+        }
+      }
+    }
+  ]
+}

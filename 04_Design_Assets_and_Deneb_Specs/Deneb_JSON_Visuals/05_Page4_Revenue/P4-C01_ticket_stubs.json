@@ -1,0 +1,740 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Clean Detachable National Rail Ticket Passes (Zero Black Notches, Verified Math & Crisp Layout)",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 4,
+    "left": 4,
+    "bottom": 4,
+    "right": 4
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "tickets",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.TicketType) && isValid(datum['Recorded Ticket Sales']) && toNumber(datum['Recorded Ticket Sales']) > 0"
+        },
+        {
+          "type": "formula",
+          "as": "rev",
+          "expr": "toNumber(datum['Recorded Ticket Sales'])"
+        },
+        {
+          "type": "formula",
+          "as": "tkt",
+          "expr": "isValid(datum['Total Tickets']) ? toNumber(datum['Total Tickets']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "avg",
+          "expr": "datum.tkt > 0 ? datum.rev / datum.tkt : (isValid(datum['Average Ticket Price']) ? toNumber(datum['Average Ticket Price']) : 0)"
+        },
+        {
+          "type": "joinaggregate",
+          "fields": [
+            "rev",
+            "tkt"
+          ],
+          "ops": [
+            "sum",
+            "sum"
+          ],
+          "as": [
+            "totRev",
+            "totTkt"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "revShare",
+          "expr": "datum.totRev > 0 ? datum.rev / datum.totRev : 0"
+        },
+        {
+          "type": "formula",
+          "as": "volShare",
+          "expr": "datum.totTkt > 0 ? datum.tkt / datum.totTkt : 0"
+        },
+        {
+          "type": "formula",
+          "as": "subtag",
+          "expr": "datum.TicketType == 'Advance' ? 'BOOKED EARLY \u00b7 BEST VALUE' : (datum.TicketType == 'Off-Peak' ? 'FLEXIBLE \u00b7 QUIETER HOURS' : 'FULL FLEX \u00b7 ANY TRAIN')"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "rev",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rank"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.rank <= 3"
+        }
+      ]
+    },
+    {
+      "name": "bars",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": 10,
+          "step": 1,
+          "as": "b"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "yCard",
+      "type": "band",
+      "domain": {
+        "data": "tickets",
+        "field": "TicketType",
+        "sort": {
+          "field": "rank",
+          "order": "ascending"
+        }
+      },
+      "range": [
+        4,
+        {
+          "signal": "min(height - 4, 4 + max(1, length(data('tickets'))) * 104)"
+        }
+      ],
+      "paddingInner": 0.16,
+      "paddingOuter": 0.02
+    },
+    {
+      "name": "colMain",
+      "type": "ordinal",
+      "domain": [
+        "Advance",
+        "Off-Peak",
+        "Anytime"
+      ],
+      "range": [
+        "#0284C7",
+        "#1E3A8A",
+        "#EA580C"
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "from": {
+        "data": "tickets"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2
+          },
+          "y": {
+            "signal": "scale('yCard', datum.TicketType)"
+          },
+          "width": {
+            "signal": "max(320, width - 4)"
+          },
+          "height": {
+            "signal": "bandwidth('yCard')"
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "signal": "max(250, width - 70)"
+              },
+              "height": {
+                "signal": "bandwidth('yCard')"
+              },
+              "cornerRadius": {
+                "value": 12
+              },
+              "fill": {
+                "value": "#F8FAFC"
+              },
+              "stroke": {
+                "signal": "scale('colMain', parent.TicketType)"
+              },
+              "strokeWidth": {
+                "value": 1.3
+              },
+              "tooltip": {
+                "signal": "{'Ticket Type': parent.TicketType, 'Recorded Sales': '\u00a3' + format(parent.rev, ',.0f'), 'Revenue Share': format(parent.revShare, '.1%'), 'Tickets Sold': format(parent.tkt, ',.0f'), 'Volume Share': format(parent.volShare, '.1%'), 'Avg Fare': '\u00a3' + format(parent.avg, ',.2f')}"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(255, width - 65)"
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "value": 61
+              },
+              "height": {
+                "signal": "bandwidth('yCard')"
+              },
+              "cornerRadius": {
+                "value": 10
+              },
+              "fill": {
+                "value": "#F8FAFC"
+              },
+              "stroke": {
+                "signal": "scale('colMain', parent.TicketType)"
+              },
+              "strokeWidth": {
+                "value": 1.3
+              }
+            }
+          }
+        },
+        {
+          "type": "rule",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(252.5, width - 67.5)"
+              },
+              "y": {
+                "value": 8
+              },
+              "y2": {
+                "signal": "bandwidth('yCard') - 8"
+              },
+              "stroke": {
+                "value": "rgba(226,232,240,0.65)"
+              },
+              "strokeWidth": {
+                "value": 1.3
+              },
+              "strokeDash": {
+                "value": [
+                  3,
+                  3
+                ]
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 0
+              },
+              "width": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158)"
+              },
+              "height": {
+                "signal": "bandwidth('yCard')"
+              },
+              "cornerRadiusTopLeft": {
+                "value": 12
+              },
+              "cornerRadiusBottomLeft": {
+                "value": 12
+              },
+              "fill": {
+                "signal": "scale('colMain', parent.TicketType)"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 12
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.27"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "'\u21c4 ' + upper(parent.TicketType)"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 13.5
+              },
+              "fontWeight": {
+                "value": 800
+              },
+              "fill": {
+                "value": "#FFFFFF"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 12
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.50"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "parent.subtag"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 7.6
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#E2E8F0"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 12
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.66"
+              },
+              "width": {
+                "value": 82
+              },
+              "height": {
+                "value": 18
+              },
+              "cornerRadius": {
+                "value": 9
+              },
+              "fill": {
+                "value": "rgba(255,255,255,0.22)"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 53
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.66 + 9.5"
+              },
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "format(parent.revShare, '.1%') + ' REV'"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 9
+              },
+              "fontWeight": {
+                "value": 800
+              },
+              "fill": {
+                "value": "#FFFFFF"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158) + 14"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.25"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "value": "RECORDED SALES"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 8.2
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#64748B"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158) + 14"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.53"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "'\u00a3' + format(parent.rev, ',.0f')"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 16.5
+              },
+              "fontWeight": {
+                "value": 800
+              },
+              "fill": {
+                "value": "#0F172A"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158) + (width - clamp((width - 4) * 0.27, 122, 158) - 82) * 0.44"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.25"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "value": "TICKETS"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 8.2
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#64748B"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158) + (width - clamp((width - 4) * 0.27, 122, 158) - 82) * 0.44"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.53"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "format(parent.tkt, ',.0f')"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 13
+              },
+              "fontWeight": {
+                "value": 800
+              },
+              "fill": {
+                "value": "#0F172A"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158) + (width - clamp((width - 4) * 0.27, 122, 158) - 82) * 0.70"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.25"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "value": "VOL SHARE"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 8.2
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#64748B"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158) + (width - clamp((width - 4) * 0.27, 122, 158) - 82) * 0.70"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.53"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "format(parent.volShare, '.1%')"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 12.5
+              },
+              "fontWeight": {
+                "value": 800
+              },
+              "fill": {
+                "value": "#334155"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(236, width - 84)"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.25"
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "value": "AVG FARE"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 8.2
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#64748B"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(236, width - 84)"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.53"
+              },
+              "align": {
+                "value": "right"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "'\u00a3' + format(parent.avg, ',.2f')"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 13
+              },
+              "fontWeight": {
+                "value": 800
+              },
+              "fill": {
+                "signal": "scale('colMain', parent.TicketType)"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158) + 14"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.79"
+              },
+              "width": {
+                "signal": "max(80, width - clamp((width - 4) * 0.27, 122, 158) - 102)"
+              },
+              "height": {
+                "value": 5
+              },
+              "cornerRadius": {
+                "value": 2.5
+              },
+              "fill": {
+                "value": "#E2E8F0"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "clamp((width - 4) * 0.27, 122, 158) + 14"
+              },
+              "y": {
+                "signal": "bandwidth('yCard') * 0.79"
+              },
+              "width": {
+                "signal": "max(8, (width - clamp((width - 4) * 0.27, 122, 158) - 102) * parent.revShare)"
+              },
+              "height": {
+                "value": 5
+              },
+              "cornerRadius": {
+                "value": 2.5
+              },
+              "fill": {
+                "signal": "scale('colMain', parent.TicketType)"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "from": {
+            "data": "bars"
+          },
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(266, width - 54)"
+              },
+              "width": {
+                "value": 38
+              },
+              "y": {
+                "signal": "10 + datum.b * ((bandwidth('yCard') - 20) / 10)"
+              },
+              "height": {
+                "signal": "datum.b % 2 == 0 ? 2.8 : 1.5"
+              },
+              "fill": {
+                "value": "#0F172A"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

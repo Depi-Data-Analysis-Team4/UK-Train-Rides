@@ -1,0 +1,490 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Liquid Glass Station Hub Scorecard (Tickets, On-Time Pill & Gross Revenue)",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 6,
+    "left": 6,
+    "bottom": 6,
+    "right": 8
+  },
+  "signals": [
+    {
+      "name": "col1",
+      "update": "clamp(width * 0.31, 138, 168)"
+    },
+    {
+      "name": "col2",
+      "update": "width * 0.62"
+    },
+    {
+      "name": "col3",
+      "update": "width - 68"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "rows",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.StationName) && isValid(datum['Total Tickets'])"
+        },
+        {
+          "type": "formula",
+          "as": "tkt",
+          "expr": "toNumber(datum['Total Tickets'])"
+        },
+        {
+          "type": "formula",
+          "as": "otp",
+          "expr": "isValid(datum['On-Time %']) ? toNumber(datum['On-Time %']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "rev",
+          "expr": "isValid(datum['Recorded Ticket Sales']) ? toNumber(datum['Recorded Ticket Sales']) : 0"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "tkt",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rank"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.rank <= 6"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "y",
+      "type": "band",
+      "domain": {
+        "data": "rows",
+        "field": "StationName",
+        "sort": {
+          "field": "rank",
+          "order": "ascending"
+        }
+      },
+      "range": [
+        26,
+        {
+          "signal": "height - 4"
+        }
+      ],
+      "paddingInner": 0.22,
+      "paddingOuter": 0.04
+    },
+    {
+      "name": "xTkt",
+      "type": "linear",
+      "domain": {
+        "data": "rows",
+        "field": "tkt"
+      },
+      "range": [
+        0,
+        {
+          "signal": "max(40, col2 - col1 - 46)"
+        }
+      ],
+      "zero": true
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 6
+          },
+          "y": {
+            "value": 12
+          },
+          "text": {
+            "value": "STATION"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "col1"
+          },
+          "y": {
+            "value": 12
+          },
+          "text": {
+            "value": "TICKETS"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "col2 + 34"
+          },
+          "y": {
+            "value": 12
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "value": "REVENUE"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 34"
+          },
+          "y": {
+            "value": 12
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "value": "ON-TIME"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 4
+          },
+          "x2": {
+            "signal": "width - 4"
+          },
+          "y": {
+            "value": 21
+          },
+          "stroke": {
+            "value": "rgba(148,163,184,0.28)"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "rows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 2
+          },
+          "x2": {
+            "signal": "width - 2"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) - 2"
+          },
+          "height": {
+            "signal": "bandwidth('y') + 4"
+          },
+          "cornerRadius": {
+            "value": 7
+          },
+          "fill": {
+            "signal": "datum.rank % 2 == 1 ? 'rgba(255,255,255,0.035)' : 'transparent'"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "rows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 6
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "StationName"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#F8FAFC"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "rows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "col1"
+          },
+          "width": {
+            "signal": "max(4, scale('xTkt', datum.tkt))"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') * 0.28"
+          },
+          "height": {
+            "signal": "bandwidth('y') * 0.44"
+          },
+          "cornerRadius": {
+            "value": 4
+          },
+          "fill": {
+            "value": "#38BDF8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "rows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "col1 + scale('xTkt', datum.tkt) + 6"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(datum.tkt, ',.0f')"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "rows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 64"
+          },
+          "width": {
+            "value": 60
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2 - 11"
+          },
+          "height": {
+            "value": 22
+          },
+          "cornerRadius": {
+            "value": 11
+          },
+          "fill": {
+            "signal": "datum.otp >= 0.833 ? 'rgba(56,189,248,0.18)' : 'rgba(251,146,60,0.18)'"
+          },
+          "stroke": {
+            "signal": "datum.otp >= 0.833 ? '#38BDF8' : '#FB923C'"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "rows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 34"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2 + 0.5"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(datum.otp, '.1%')"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          },
+          "fill": {
+            "signal": "datum.otp >= 0.833 ? '#7DD3FC' : '#FDBA74'"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "rows"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "col2 + 34"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "'\u00a3' + format(datum.rev / 1000, '.0f') + 'k'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#FDBA74"
+          }
+        }
+      }
+    }
+  ]
+}

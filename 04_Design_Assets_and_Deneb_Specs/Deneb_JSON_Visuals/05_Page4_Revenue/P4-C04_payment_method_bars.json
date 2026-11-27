@@ -1,0 +1,130 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Ticket Revenue Breakdown by Payment Method (Live Power BI Deneb Spec)",
+  "width": "container",
+  "height": "container",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 10,
+    "left": 6,
+    "bottom": 8,
+    "right": 14
+  },
+  "config": {
+    "font": "Segoe UI",
+    "background": "transparent",
+    "view": {
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#CBD5E1",
+      "titleColor": "#CBD5E1",
+      "labelFontSize": 13.8,
+      "titleFontSize": 14.4,
+      "titleFontWeight": 600,
+      "gridColor": "#1E293B",
+      "domainColor": "#1E293B",
+      "tickColor": "#1E293B",
+      "grid": false
+    },
+    "legend": {
+      "labelColor": "#CBD5E1",
+      "titleColor": "#F8FAFC",
+      "labelFontSize": 13.2,
+      "titleFontSize": 13.8
+    }
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 5,
+        "height": {
+          "band": 0.6
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "PaymentMethod",
+          "type": "nominal",
+          "sort": "-x",
+          "axis": {
+            "title": null,
+            "labelFontWeight": 600,
+            "labelColor": "#F8FAFC"
+          }
+        },
+        "x": {
+          "field": "Recorded Ticket Sales",
+          "type": "quantitative",
+          "axis": {
+            "title": "Recorded Sales (\u00a3)",
+            "format": ",.0f"
+          }
+        },
+        "color": {
+          "field": "PaymentMethod",
+          "type": "nominal",
+          "scale": {
+            "range": [
+              "#38BDF8",
+              "#34D399",
+              "#FB923C",
+              "#34D399"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "PaymentMethod",
+            "title": "Payment Method"
+          },
+          {
+            "field": "Recorded Ticket Sales",
+            "title": "Sales",
+            "format": ",.0f"
+          },
+          {
+            "field": "Total Tickets",
+            "title": "Tickets",
+            "format": ",.0f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12.6,
+        "fontWeight": 700,
+        "color": "#F8FAFC"
+      },
+      "encoding": {
+        "y": {
+          "field": "PaymentMethod",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "x": {
+          "field": "Recorded Ticket Sales",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "Recorded Ticket Sales",
+          "type": "quantitative",
+          "format": ",.0f"
+        }
+      }
+    }
+  ],
+  "background": "transparent"
+}

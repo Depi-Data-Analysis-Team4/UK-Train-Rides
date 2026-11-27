@@ -1,0 +1,670 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Dark Brushed-Steel Locomotive Spoked Wheel Donut (Liquid Glass Unified Palette)",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 6,
+    "left": 6,
+    "bottom": 6,
+    "right": 10
+  },
+  "signals": [
+    {
+      "name": "outerR",
+      "update": "max(48, min(width * 0.25, height * 0.42))"
+    },
+    {
+      "name": "cx",
+      "update": "outerR + 18"
+    },
+    {
+      "name": "cy",
+      "update": "height * 0.50"
+    },
+    {
+      "name": "innerR",
+      "update": "outerR * 0.65"
+    },
+    {
+      "name": "hubR",
+      "update": "innerR * 0.58"
+    },
+    {
+      "name": "legX",
+      "update": "cx + outerR + 30"
+    },
+    {
+      "name": "legW",
+      "update": "max(110, width - legX - 6)"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "cleanSlices",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.TicketType) && isValid(datum['Total Tickets']) && toNumber(datum['Total Tickets']) > 0"
+        },
+        {
+          "type": "formula",
+          "as": "val",
+          "expr": "toNumber(datum['Total Tickets'])"
+        },
+        {
+          "type": "joinaggregate",
+          "fields": [
+            "val"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "grandTotal"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "pct",
+          "expr": "datum.grandTotal > 0 ? datum.val / datum.grandTotal : 0"
+        },
+        {
+          "type": "pie",
+          "field": "val",
+          "startAngle": 0,
+          "endAngle": 6.2831853,
+          "sort": true
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "idx"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "grandTotalTable",
+      "source": "cleanSlices",
+      "transform": [
+        {
+          "type": "aggregate",
+          "fields": [
+            "val"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "total"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "spokes",
+      "transform": [
+        {
+          "type": "sequence",
+          "start": 0,
+          "stop": 8,
+          "step": 1,
+          "as": "i"
+        },
+        {
+          "type": "formula",
+          "as": "ang",
+          "expr": "datum.i * (PI / 4)"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "color",
+      "type": "ordinal",
+      "domain": {
+        "data": "cleanSlices",
+        "field": "TicketType"
+      },
+      "range": [
+        "#38BDF8",
+        "#34D399",
+        "#FB923C",
+        "#FB7185",
+        "#60A5FA"
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          },
+          "innerRadius": {
+            "signal": "outerR + 3"
+          },
+          "outerRadius": {
+            "signal": "outerR + 10"
+          },
+          "fill": {
+            "value": "#1E293B"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          },
+          "innerRadius": {
+            "signal": "outerR + 1"
+          },
+          "outerRadius": {
+            "signal": "outerR + 3"
+          },
+          "fill": {
+            "value": "#475569"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          },
+          "innerRadius": {
+            "value": 0
+          },
+          "outerRadius": {
+            "signal": "innerR"
+          },
+          "fill": {
+            "value": "rgba(15, 23, 42, 0.72)"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {
+        "data": "spokes"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx + cos(datum.ang) * (hubR - 1)"
+          },
+          "y": {
+            "signal": "cy + sin(datum.ang) * (hubR - 1)"
+          },
+          "x2": {
+            "signal": "cx + cos(datum.ang) * (innerR - 2)"
+          },
+          "y2": {
+            "signal": "cy + sin(datum.ang) * (innerR - 2)"
+          },
+          "stroke": {
+            "value": "#475569"
+          },
+          "strokeWidth": {
+            "value": 4.2
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          },
+          "innerRadius": {
+            "signal": "innerR - 6"
+          },
+          "outerRadius": {
+            "signal": "innerR"
+          },
+          "fill": {
+            "value": "#334155"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "spokes"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx + cos(datum.ang) * (innerR - 3)"
+          },
+          "y": {
+            "signal": "cy + sin(datum.ang) * (innerR - 3)"
+          },
+          "size": {
+            "value": 14
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "from": {
+        "data": "cleanSlices"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "startAngle": {
+            "field": "startAngle"
+          },
+          "endAngle": {
+            "field": "endAngle"
+          },
+          "padAngle": {
+            "value": 0.026
+          },
+          "innerRadius": {
+            "signal": "innerR + 2"
+          },
+          "outerRadius": {
+            "signal": "outerR"
+          },
+          "cornerRadius": {
+            "value": 4
+          },
+          "fill": {
+            "scale": "color",
+            "field": "TicketType"
+          },
+          "tooltip": {
+            "signal": "{'Ticket Type': datum.TicketType, 'Total Tickets': format(datum.val, ',.0f'), 'Share': format(datum.pct, '.1%')}"
+          }
+        },
+        "hover": {
+          "outerRadius": {
+            "signal": "outerR + 3"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          },
+          "innerRadius": {
+            "signal": "hubR - 3"
+          },
+          "outerRadius": {
+            "signal": "hubR + 2"
+          },
+          "fill": {
+            "value": "#475569"
+          }
+        }
+      }
+    },
+    {
+      "type": "arc",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy"
+          },
+          "startAngle": {
+            "value": 0
+          },
+          "endAngle": {
+            "value": 6.2831853
+          },
+          "innerRadius": {
+            "value": 0
+          },
+          "outerRadius": {
+            "signal": "hubR - 3"
+          },
+          "fill": {
+            "value": "#0B1120"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "grandTotalTable"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy - 5"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(datum.total, ',.0f')"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "signal": "clamp(hubR * 0.44, 15, 22)"
+          },
+          "fontWeight": {
+            "value": 800
+          },
+          "fill": {
+            "value": "#7DD3FC"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "cx"
+          },
+          "y": {
+            "signal": "cy + 14"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "value": "TICKETS"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          }
+        }
+      }
+    },
+    {
+      "type": "group",
+      "from": {
+        "data": "cleanSlices"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "legX"
+          },
+          "y": {
+            "signal": "cy - (length(data('cleanSlices')) * 28) + (datum.idx - 1) * 58"
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0
+              },
+              "y": {
+                "value": 3
+              },
+              "width": {
+                "value": 10
+              },
+              "height": {
+                "value": 10
+              },
+              "cornerRadius": {
+                "value": 3
+              },
+              "fill": {
+                "signal": "scale('color', parent.TicketType)"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 12
+              },
+              "align": {
+                "value": "left"
+              },
+              "text": {
+                "signal": "parent.TicketType"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 13.5
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#F8FAFC"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "legW"
+              },
+              "y": {
+                "value": 12
+              },
+              "align": {
+                "value": "right"
+              },
+              "text": {
+                "signal": "format(parent.pct, '.1%')"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 13.5
+              },
+              "fontWeight": {
+                "value": 800
+              },
+              "fill": {
+                "signal": "scale('color', parent.TicketType)"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 29
+              },
+              "align": {
+                "value": "left"
+              },
+              "text": {
+                "signal": "format(parent.val, ',.0f') + ' tickets'"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 11.5
+              },
+              "fill": {
+                "value": "#CBD5E1"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 37
+              },
+              "width": {
+                "signal": "max(40, legW - 16)"
+              },
+              "height": {
+                "value": 6
+              },
+              "cornerRadius": {
+                "value": 3
+              },
+              "fill": {
+                "value": "rgba(148,163,184,0.22)"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 37
+              },
+              "width": {
+                "signal": "max(5, (legW - 16) * parent.pct)"
+              },
+              "height": {
+                "value": 6
+              },
+              "cornerRadius": {
+                "value": 3
+              },
+              "fill": {
+                "signal": "scale('color', parent.TicketType)"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

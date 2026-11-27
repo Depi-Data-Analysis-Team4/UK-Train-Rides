@@ -1,0 +1,344 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "24-Hour Delay Pulse Skyline \u2014 Full-Size Dark Liquid Glass (Vega v5)",
+  "background": "transparent",
+  "autosize": {
+    "type": "none"
+  },
+  "padding": {
+    "top": 2,
+    "left": 2,
+    "bottom": 2,
+    "right": 2
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "hourly",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.Hour) && isValid(datum['Avg Delay (Delayed Only)'])"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "Hour"
+          ],
+          "fields": [
+            "Avg Delay (Delayed Only)"
+          ],
+          "ops": [
+            "mean"
+          ],
+          "as": [
+            "avgDelay"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "hr",
+          "expr": "toNumber(datum.Hour)"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "hr",
+            "order": "ascending"
+          }
+        },
+        {
+          "type": "formula",
+          "as": "hrLbl",
+          "expr": "(datum.hr < 10 ? '0' : '') + datum.hr + ':00'"
+        },
+        {
+          "type": "formula",
+          "as": "sevCol",
+          "expr": "datum.avgDelay > 30 ? '#EA580C' : (datum.avgDelay > 18 ? '#1E3A8A' : '#0284C7')"
+        },
+        {
+          "type": "formula",
+          "as": "lblColor",
+          "expr": "datum.avgDelay >= 30 ? '#FDBA74' : '#7DD3FC'"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "point",
+      "domain": {
+        "data": "hourly",
+        "field": "hrLbl"
+      },
+      "range": [
+        34,
+        {
+          "signal": "width - 8"
+        }
+      ],
+      "padding": 0.35
+    },
+    {
+      "name": "y",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(45, (extent(pluck(data('hourly'), 'avgDelay'))[1] || 40) * 1.08)"
+        }
+      ],
+      "range": [
+        {
+          "signal": "height - 24"
+        },
+        16
+      ],
+      "nice": true
+    }
+  ],
+  "axes": [
+    {
+      "orient": "left",
+      "scale": "y",
+      "offset": -34,
+      "tickCount": 4,
+      "grid": false,
+      "labelColor": "#94A3B8",
+      "labelFontSize": 12,
+      "domainColor": "rgba(255,255,255,0.18)",
+      "tickColor": "rgba(255,255,255,0.18)",
+      "labelExpr": "datum.label + 'm'",
+      "labelFontWeight": 600
+    },
+    {
+      "orient": "bottom",
+      "scale": "x",
+      "offset": -24,
+      "grid": false,
+      "labelColor": "#CBD5E1",
+      "labelFontSize": 12,
+      "labelFontWeight": 700,
+      "domainColor": "rgba(255,255,255,0.18)",
+      "tickColor": "rgba(255,255,255,0.18)",
+      "labelExpr": "indexof(['00:00','02:00','06:00','10:00','14:00','18:00','20:00','22:00'], datum.label) >= 0 ? datum.label : ''",
+      "labelPadding": 6,
+      "labelOverlap": "greedy",
+      "labelSeparation": 18
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 34
+          },
+          "x2": {
+            "signal": "width - 6"
+          },
+          "y": {
+            "scale": "y",
+            "value": 30
+          },
+          "stroke": {
+            "value": "#FB923C"
+          },
+          "strokeWidth": {
+            "value": 2.0
+          },
+          "strokeDash": {
+            "value": [
+              4,
+              3
+            ]
+          },
+          "strokeOpacity": {
+            "value": 0.85
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 12"
+          },
+          "y": {
+            "value": 10
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "value": "--- 30m Critical Threshold"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#FDBA74"
+          }
+        }
+      }
+    },
+    {
+      "type": "area",
+      "from": {
+        "data": "hourly"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "hrLbl"
+          },
+          "y": {
+            "scale": "y",
+            "field": "avgDelay"
+          },
+          "y2": {
+            "signal": "height - 24"
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "fill": {
+            "value": {
+              "x1": 0,
+              "y1": 0,
+              "x2": 0,
+              "y2": 1,
+              "gradient": "linear",
+              "stops": [
+                {
+                  "offset": 0,
+                  "color": "rgba(148, 163, 184, 0.34)"
+                },
+                {
+                  "offset": 1,
+                  "color": "rgba(148, 163, 184, 0.05)"
+                }
+              ]
+            }
+          },
+          "opacity": {
+            "value": 0.5
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "from": {
+        "data": "hourly"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "hrLbl"
+          },
+          "y": {
+            "scale": "y",
+            "field": "avgDelay"
+          },
+          "y2": {
+            "signal": "height - 24"
+          },
+          "stroke": {
+            "field": "sevCol"
+          },
+          "strokeWidth": {
+            "value": 3.4
+          },
+          "strokeCap": {
+            "value": "round"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "hourly"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "hrLbl"
+          },
+          "y": {
+            "scale": "y",
+            "field": "avgDelay"
+          },
+          "size": {
+            "value": 250
+          },
+          "fill": {
+            "field": "sevCol"
+          },
+          "stroke": {
+            "value": "#F8FAFC"
+          },
+          "strokeWidth": {
+            "value": 2.2
+          },
+          "tooltip": {
+            "signal": "{'Departure Hour': datum.hrLbl, 'Avg Delay': format(datum.avgDelay, '.1f') + ' min'}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "hourly"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "hrLbl"
+          },
+          "y": {
+            "signal": "scale('y', datum.avgDelay) - 15"
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "format(datum.avgDelay, '.0f') + 'm'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "field": "lblColor"
+          }
+        }
+      }
+    }
+  ]
+}
