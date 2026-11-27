@@ -1,0 +1,25 @@
+﻿TicketKey,TicketType,TicketClass,Railcard,RailcardDiscountPct,TicketTypeDiscountPct
+1,Advance,First Class,Adult,33.33,50
+2,Advance,First Class,Disabled,33.33,50
+3,Advance,First Class,None,0,50
+4,Advance,First Class,Senior,33.33,50
+5,Advance,Standard,Adult,33.33,50
+6,Advance,Standard,Disabled,33.33,50
+7,Advance,Standard,None,0,50
+8,Advance,Standard,Senior,33.33,50
+9,Anytime,First Class,Adult,33.33,0
+10,Anytime,First Class,Disabled,33.33,0
+11,Anytime,First Class,None,0,0
+12,Anytime,First Class,Senior,33.33,0
+13,Anytime,Standard,Adult,33.33,0
+14,Anytime,Standard,Disabled,33.33,0
+15,Anytime,Standard,None,0,0
+16,Anytime,Standard,Senior,33.33,0
+17,Off-Peak,First Class,Adult,33.33,25
+18,Off-Peak,First Class,Disabled,33.33,25
+19,Off-Peak,First Class,None,0,25
+20,Off-Peak,First Class,Senior,33.33,25
+21,Off-Peak,Standard,Adult,33.33,25
+22,Off-Peak,Standard,Disabled,33.33,25
+23,Off-Peak,Standard,None,0,25
+24,Off-Peak,Standard,Senior,33.33,25

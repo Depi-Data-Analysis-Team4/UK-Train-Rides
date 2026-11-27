@@ -1,0 +1,18 @@
+﻿StatusKey,JourneyStatus,DelayReasonRaw,DelayReasonStandardized,DelayCategory,NormalizationType
+1,Cancelled,Signal Failure,Signal Failure,Infrastructure,Canonical Source Value
+2,Cancelled,Signal failure,Signal Failure,Infrastructure,Spelling/Casing Normalization
+3,Cancelled,Staff Shortage,Staff Shortage,Human Resources,Canonical Source Value
+4,Cancelled,Staffing,Staffing,Human Resources,Preserved Label (Broad HR Category)
+5,Cancelled,Technical Issue,Technical Issue,Mechanical / Technical,Canonical Source Value
+6,Cancelled,Traffic,Traffic,Operational Network Congestion,Canonical Source Value
+7,Cancelled,Weather,Weather,Environmental,Canonical Source Value
+8,Cancelled,Weather Conditions,Weather,Environmental,Semantic Synonym Grouping
+9,Delayed,Signal Failure,Signal Failure,Infrastructure,Canonical Source Value
+10,Delayed,Signal failure,Signal Failure,Infrastructure,Spelling/Casing Normalization
+11,Delayed,Staff Shortage,Staff Shortage,Human Resources,Canonical Source Value
+12,Delayed,Staffing,Staffing,Human Resources,Preserved Label (Broad HR Category)
+13,Delayed,Technical Issue,Technical Issue,Mechanical / Technical,Canonical Source Value
+14,Delayed,Traffic,Traffic,Operational Network Congestion,Canonical Source Value
+15,Delayed,Weather,Weather,Environmental,Canonical Source Value
+16,Delayed,Weather Conditions,Weather,Environmental,Semantic Synonym Grouping
+17,On Time,Not Applicable,Not Applicable,None (On Time),Structural Non-Occurrence
