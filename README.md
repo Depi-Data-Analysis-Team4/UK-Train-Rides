@@ -6,13 +6,13 @@
 
 ### National Rail Executive Intelligence · Database `DepiTrainUKTeam4`
 
-[![Power BI](https://img.shields.io/badge/Power_BI-Star_Schema_Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](03_PowerBI_Dashboard/)
-[![SQL Server](https://img.shields.io/badge/SQL_Server-11_Foreign_Keys-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](02_SQL_Server_Database/)
-[![Deneb Vega](https://img.shields.io/badge/Deneb-31_Vega_Specs-38BDF8?style=for-the-badge)](04_Design_Assets_and_Deneb_Specs/Deneb_JSON_Visuals/)
-[![DAX](https://img.shields.io/badge/DAX-17_Measures-34D399?style=for-the-badge)](05_Documentation/)
-[![DEPI Team 4](https://img.shields.io/badge/DEPI-Team_4_Graduation-A855F7?style=for-the-badge)](05_Documentation/)
+<a href="03_PowerBI_Dashboard/"><img src="assets/badges/badge_powerbi.svg" alt="Power BI" /></a>&nbsp;
+<a href="02_SQL_Server_Database/"><img src="assets/badges/badge_sql.svg" alt="SQL Server" /></a>&nbsp;
+<a href="04_Design_Assets_and_Deneb_Specs/Deneb_JSON_Visuals/"><img src="assets/badges/badge_deneb.svg" alt="Deneb" /></a>&nbsp;
+<a href="05_Documentation/"><img src="assets/badges/badge_dax.svg" alt="DAX" /></a>&nbsp;
+<a href="05_Documentation/"><img src="assets/badges/badge_depi.svg" alt="DEPI" /></a>
 
-[Overview](#overview) · [Architecture](#end-to-end-architecture) · [KPIs](#executive-kpi-snapshot) · [Dashboard Gallery](#dashboard-gallery) · [Design System](#midnight-liquid-glass-design-system) · [Team & Roles](#team-members--roles) · [Project Files](#project-files--repository-tree)
+[Overview](#overview) · [Team & Roles](#team-members--roles) · [Architecture](#end-to-end-architecture) · [KPIs](#executive-kpi-snapshot) · [Dashboard Gallery](#dashboard-gallery) · [Design System](#midnight-liquid-glass-design-system) · [Project Files](#project-files--repository-tree)
 
 </div>
 
@@ -24,7 +24,19 @@ An end-to-end Business Intelligence and Data Analytics solution analyzing **31,6
 
 The project spans the complete analytics lifecycle — from raw data cleaning and SQL Server relational warehousing through semantic DAX modeling to a fully custom **Midnight Liquid Glass** Power BI dashboard built with **31 bespoke Deneb visual specifications** (22 Vega + 9 Vega-Lite), interactive cross-page navigation, Station Deep-Dive Drill-Through, a custom hover tooltip, and a standalone [Interactive Web Preview](03_PowerBI_Dashboard/Interactive_Web_Preview.html).
 
-**Course Instructor:** Eng. Mohamed Ahmed Saad — DEPI Data Analytics Track
+---
+
+## Team Members & Roles
+
+| Member | Role | Responsibilities |
+|---|---|---|
+| **Hessin Taha** | **Team Leader** · Visualization & Dashboard Engineering · SQL Co-Lead | Designed the Midnight Liquid Glass UI and Power BI theme, authored all 31 Deneb Vega/Vega-Lite specs, assembled the full report with interactive navigation, Drill-Through, Tooltip, HTML preview, and co-led SQL Server engineering |
+| **Salma Sameh** | Data Cleaning & Preparation | Raw data profiling, missing-value handling, station and delay-reason normalization, clean CSV preparation |
+| **Ganna Amir** | DAX Modeling & Documentation | Authored and validated the 17 core DAX measures, semantic model KPIs, and project reference documentation |
+| **Yassin Athula** | SQL Server & Star Schema Engineering | Collaborated with Hessin Taha to build `DepiTrainUKTeam4`, Star Schema tables, 11 Foreign Keys, and SQL validation scripts |
+| **Ziad Emam** | Team Member | Analytical support, QA review, and presentation support |
+
+**Course Instructor:** **Eng. Mohamed Ahmed Saad** — DEPI Data Analytics Track
 
 ---
 
@@ -129,22 +141,22 @@ All metrics reconciled across [`Fact_Transactions.csv`](01_Dataset_CSV/Fact_Tran
 
 ## Midnight Liquid Glass Design System
 
-Full reference: [`05_Documentation/Visual_Identity_and_Design_System.md`](05_Documentation/Visual_Identity_and_Design_System.md)
+Full reference: [`Visual_Identity_and_Design_System.md`](05_Documentation/Visual_Identity_and_Design_System.md)
 
 ### Color Palette
 
 | Swatch | Token | Hex | Usage |
 |---|---|---|---|
-| ![swatch](https://placehold.co/14x14/0F172A/0F172A.png) | Main Background | `#0F172A` | Primary report canvas |
-| ![swatch](https://placehold.co/14x14/0D1322/0D1322.png) | Glass Card Fill | `#0D1322` | Card background at 68% transparency |
-| ![swatch](https://placehold.co/14x14/1E293B/1E293B.png) | Slate Layer | `#1E293B` | Secondary surface containers |
-| ![swatch](https://placehold.co/14x14/38BDF8/38BDF8.png) | Primary Cyan | `#38BDF8` | Brand series, active tabs, table accents |
-| ![swatch](https://placehold.co/14x14/FB923C/FB923C.png) | Secondary Orange | `#FB923C` | Comparison series, Weekend / Peak contrast |
-| ![swatch](https://placehold.co/14x14/34D399/34D399.png) | Positive | `#34D399` | On-Time, Net Revenue, target-met states |
-| ![swatch](https://placehold.co/14x14/FB7185/FB7185.png) | Negative | `#FB7185` | Cancellations, refund deductions, alerts |
-| ![swatch](https://placehold.co/14x14/A855F7/A855F7.png) | Purple Midpoint | `#A855F7` | Gradient midpoint, Drill-Through accents |
-| ![swatch](https://placehold.co/14x14/60A5FA/60A5FA.png) | Blue | `#60A5FA` | Supporting volume series, First Class |
-| ![swatch](https://placehold.co/14x14/FACC15/FACC15.png) | Warning | `#FACC15` | Moderate caution / neutral states |
+| <img src="assets/badges/swatch_0F172A.svg" width="14" height="14" /> | Main Background | `#0F172A` | Primary report canvas |
+| <img src="assets/badges/swatch_0D1322.svg" width="14" height="14" /> | Glass Card Fill | `#0D1322` | Card background at 68% transparency |
+| <img src="assets/badges/swatch_1E293B.svg" width="14" height="14" /> | Slate Layer | `#1E293B` | Secondary surface containers |
+| <img src="assets/badges/swatch_38BDF8.svg" width="14" height="14" /> | Primary Cyan | `#38BDF8` | Brand series, active tabs, table accents |
+| <img src="assets/badges/swatch_FB923C.svg" width="14" height="14" /> | Secondary Orange | `#FB923C` | Comparison series, Weekend / Peak contrast |
+| <img src="assets/badges/swatch_34D399.svg" width="14" height="14" /> | Positive | `#34D399` | On-Time, Net Revenue, target-met states |
+| <img src="assets/badges/swatch_FB7185.svg" width="14" height="14" /> | Negative | `#FB7185` | Cancellations, refund deductions, alerts |
+| <img src="assets/badges/swatch_A855F7.svg" width="14" height="14" /> | Purple Midpoint | `#A855F7` | Gradient midpoint, Drill-Through accents |
+| <img src="assets/badges/swatch_60A5FA.svg" width="14" height="14" /> | Blue | `#60A5FA` | Supporting volume series, First Class |
+| <img src="assets/badges/swatch_FACC15.svg" width="14" height="14" /> | Warning | `#FACC15` | Moderate caution / neutral states |
 
 ### Glass Card & Motion Specs
 
@@ -188,20 +200,6 @@ All JSON specs are in [`04_Design_Assets_and_Deneb_Specs/Deneb_JSON_Visuals/`](0
 
 ---
 
-## Team Members & Roles
-
-| Member | Role | Responsibilities |
-|---|---|---|
-| **Hessin Taha** | Team Leader · Visualization & Dashboard Engineering · SQL Co-Lead | Designed the Midnight Liquid Glass UI and Power BI theme, authored all 31 Deneb Vega/Vega-Lite specs, assembled the full report with interactive navigation, Drill-Through, Tooltip, HTML preview, and co-led SQL Server engineering |
-| **Salma Sameh** | Data Cleaning & Preparation | Raw data profiling, missing-value handling, station and delay-reason normalization, clean CSV preparation |
-| **Ganna Amir** | DAX Modeling & Documentation | Authored and validated the 17 core DAX measures, semantic model KPIs, and project reference documentation |
-| **Yassin Athula** | SQL Server & Star Schema Engineering | Collaborated with Hessin Taha to build `DepiTrainUKTeam4`, Star Schema tables, 11 Foreign Keys, and SQL validation scripts |
-| **Ziad Emam** | Team Member | Analytical support, QA review, and presentation support |
-
-**Course Instructor:** Eng. Mohamed Ahmed Saad — DEPI Data Analytics Track
-
----
-
 ## Project Files & Repository Tree
 
 ```text
@@ -235,7 +233,9 @@ UK-Train-Rides/
 │   ├── UK_Railway_LiquidGlass_Setup_Guide.docx
 │   ├── Visual_Identity_and_Design_System.md
 │   └── README.md
-├── assets/screenshots/                     # Dashboard screenshots
+├── assets/
+│   ├── badges/                             # Local SVG badges & color swatches
+│   └── screenshots/                        # Dashboard screenshots
 └── README.md
 ```
 
