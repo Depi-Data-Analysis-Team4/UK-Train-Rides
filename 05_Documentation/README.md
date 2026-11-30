@@ -1,10 +1,7 @@
-# 05 — Project Documentation
+# 05 · Official DEPI Documentation & Defense Guides
 
-Complete technical references, visual identity standards, and setup guides for the graduation project.
-
-| File | Description |
-|---|---|
-| `UK_Railway_Data_Model_Reference.docx` | Concise reference documenting the Star Schema tables, keys, and all 11 relationships. |
-| `UK_Railway_DAX_Measures_Reference.docx` | Readable documentation of all 17 core DAX measures used across the dashboard. |
-| `UK_Railway_LiquidGlass_Setup_Guide.docx` | Illustrated step-by-step setup guide with real screenshots, Power BI formatting paths, and exact `1920 × 1080` coordinates for every visual. |
-| `Visual_Identity_and_Design_System.md` | Complete **Midnight Liquid Glass** color palette, glass card specs, typography rules, micro-interactions, and inventory of all 31 Deneb Vega/Vega-Lite visuals. |
+- **`UK_Train_Analytics_Team4_Stakeholder_Doc_v5.1.pdf` / `.html`**: Official 16-page DEPI Documentation (Project Planning, Stakeholder Analysis, Database Design, UI/UX Showcase).
+- **`UK_Railway_DAX_Measures_Reference.docx`**: Complete reference for all 17 governed DAX semantic measures.
+- **`UK_Railway_Data_Model_Reference.docx`**: Star Schema ERD & table relationship specification.
+- **`Team4_Complete_Project_Guide_AR_v5.1.pdf`**: Complete Arabic + English KPI & chart-by-chart presenter guide.
+- **`Team4_Video_Demo_Script_v5.1.pdf`**: 6-minute shot-by-shot video recording script.

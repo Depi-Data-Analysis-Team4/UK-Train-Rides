@@ -1,0 +1,347 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Ticket Category Tooltip",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": 2,
+  "data": [
+    {
+      "name": "dataset"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "cornerRadius": {
+            "value": 8
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "stroke": {
+            "value": "#334155"
+          },
+          "strokeWidth": {
+            "value": 1.2
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "value": 5
+          },
+          "cornerRadius": {
+            "value": 8
+          },
+          "fill": {
+            "value": "#38BDF8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 23
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0]['TicketClass']) ? data('dataset')[0]['TicketClass'] : 'Ticket Details'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 15
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#0F172A"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 12
+          },
+          "x2": {
+            "signal": "width - 12"
+          },
+          "y": {
+            "value": 39
+          },
+          "stroke": {
+            "value": "#94A3B8"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 65
+          },
+          "text": {
+            "value": "Total Tickets"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fill": {
+            "value": "#64748B"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 65
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0]['Total Tickets']) ? format(toNumber(data('dataset')[0]['Total Tickets']), ',.0f') : '—'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#38BDF8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 105
+          },
+          "text": {
+            "value": "Average Ticket Price"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fill": {
+            "value": "#64748B"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 105
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0]['Average Ticket Price']) ? '£' + format(toNumber(data('dataset')[0]['Average Ticket Price']), ',.2f') : '—'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#34D399"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 145
+          },
+          "text": {
+            "value": "Recorded Ticket Sales"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fill": {
+            "value": "#64748B"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 145
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0]['Recorded Ticket Sales']) ? '£' + format(toNumber(data('dataset')[0]['Recorded Ticket Sales']), ',.2f') : '—'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#38BDF8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 185
+          },
+          "text": {
+            "value": "Refund Requests"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13
+          },
+          "fill": {
+            "value": "#64748B"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 185
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0]['Refund Requests']) ? format(toNumber(data('dataset')[0]['Refund Requests']), ',.0f') : '—'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 14
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#F59E0B"
+          }
+        }
+      }
+    }
+  ]
+}

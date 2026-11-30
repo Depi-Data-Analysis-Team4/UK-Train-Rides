@@ -1,0 +1,938 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Page 6 Refund Forensics & Network Rhythm Custom 4-Card KPI Ribbon",
+  "background": "transparent",
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "gap",
+      "value": 14
+    },
+    {
+      "name": "cardW",
+      "update": "(width - gap * 3) / 4"
+    },
+    {
+      "name": "sRf",
+      "update": "length(data('agg')) > 0 ? data('agg')[0].rf : 0"
+    },
+    {
+      "name": "sRc",
+      "update": "length(data('agg')) > 0 ? data('agg')[0].rc : 0"
+    },
+    {
+      "name": "sDis",
+      "update": "max(1, length(data('agg')) > 0 ? (data('agg')[0].dl + data('agg')[0].cn) : 1)"
+    },
+    {
+      "name": "sCtrl",
+      "update": "length(data('agg')) > 0 ? data('agg')[0].ctrl : 0"
+    },
+    {
+      "name": "sSdRf",
+      "update": "length(data('agg')) > 0 ? data('agg')[0].sdRf : 0"
+    },
+    {
+      "name": "sSdGr",
+      "update": "max(1, length(data('agg')) > 0 ? data('agg')[0].sdGr : 1)"
+    },
+    {
+      "name": "avgClm",
+      "update": "sRc > 0 ? sRf / sRc : 0"
+    },
+    {
+      "name": "clmP",
+      "update": "sRc / sDis"
+    },
+    {
+      "name": "ctrlP",
+      "update": "sRf > 0 ? sCtrl / sRf : 0"
+    },
+    {
+      "name": "sdLeak",
+      "update": "sSdRf / sSdGr"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "agg",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "gr",
+          "expr": "isValid(datum['Recorded Ticket Sales']) ? toNumber(datum['Recorded Ticket Sales']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "rf",
+          "expr": "isValid(datum['Total Refund Amount']) ? toNumber(datum['Total Refund Amount']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "rc",
+          "expr": "isValid(datum['Refund Requests']) ? toNumber(datum['Refund Requests']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "dl",
+          "expr": "isValid(datum['Delayed Tickets']) ? toNumber(datum['Delayed Tickets']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "cn",
+          "expr": "isValid(datum['Cancelled Tickets']) ? toNumber(datum['Cancelled Tickets']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "ctrl",
+          "expr": "isValid(datum.DelayCategory) && (indexof(datum.DelayCategory,'Mechanical')>=0 || indexof(datum.DelayCategory,'Human')>=0) ? datum.rf : 0"
+        },
+        {
+          "type": "formula",
+          "as": "sdRf",
+          "expr": "datum.PurchaseType == 'Station' && datum.PaymentMethod == 'Debit Card' ? datum.rf : 0"
+        },
+        {
+          "type": "formula",
+          "as": "sdGr",
+          "expr": "datum.PurchaseType == 'Station' && datum.PaymentMethod == 'Debit Card' ? datum.gr : 0"
+        },
+        {
+          "type": "aggregate",
+          "fields": [
+            "rf",
+            "rc",
+            "dl",
+            "cn",
+            "ctrl",
+            "sdRf",
+            "sdGr"
+          ],
+          "ops": [
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "as": [
+            "rf",
+            "rc",
+            "dl",
+            "cn",
+            "ctrl",
+            "sdRf",
+            "sdGr"
+          ]
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "0 * (cardW + gap)"
+          },
+          "width": {
+            "signal": "cardW"
+          },
+          "y": {
+            "value": 2
+          },
+          "height": {
+            "signal": "height - 4"
+          },
+          "cornerRadius": {
+            "value": 12
+          },
+          "fill": {
+            "value": "rgba(11, 18, 34, 0.80)"
+          },
+          "stroke": {
+            "value": "rgba(148, 163, 184, 0.24)"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "0 * (cardW + gap) + 12"
+          },
+          "width": {
+            "signal": "max(20, cardW - 24)"
+          },
+          "y": {
+            "value": 2
+          },
+          "height": {
+            "value": 3.5
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#FB7185"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "0 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "TOTAL REFUND LOSS"
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "0 * (cardW + gap) + cardW - 146"
+          },
+          "width": {
+            "value": 132
+          },
+          "y": {
+            "value": 11
+          },
+          "height": {
+            "value": 22
+          },
+          "cornerRadius": {
+            "value": 11
+          },
+          "fill": {
+            "value": "#FB7185"
+          },
+          "fillOpacity": {
+            "value": 0.16
+          },
+          "stroke": {
+            "value": "#FB7185"
+          },
+          "strokeOpacity": {
+            "value": 0.55
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "0 * (cardW + gap) + cardW - 80"
+          },
+          "y": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(sRc, ',') + ' Claims'"
+          },
+          "fill": {
+            "value": "#FB7185"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "0 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 58
+          },
+          "text": {
+            "signal": "'£' + format(sRf, ',.0f')"
+          },
+          "fill": {
+            "value": "#FDA4AF"
+          },
+          "fontSize": {
+            "value": 25
+          },
+          "fontWeight": {
+            "value": 900
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "0 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 78
+          },
+          "text": {
+            "signal": "'Delay Repay payouts across disrupted trips'"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 600
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1 * (cardW + gap)"
+          },
+          "width": {
+            "signal": "cardW"
+          },
+          "y": {
+            "value": 2
+          },
+          "height": {
+            "signal": "height - 4"
+          },
+          "cornerRadius": {
+            "value": 12
+          },
+          "fill": {
+            "value": "rgba(11, 18, 34, 0.80)"
+          },
+          "stroke": {
+            "value": "rgba(148, 163, 184, 0.24)"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1 * (cardW + gap) + 12"
+          },
+          "width": {
+            "signal": "max(20, cardW - 24)"
+          },
+          "y": {
+            "value": 2
+          },
+          "height": {
+            "value": 3.5
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#38BDF8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "AVG REFUND PER CLAIM"
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1 * (cardW + gap) + cardW - 146"
+          },
+          "width": {
+            "value": 132
+          },
+          "y": {
+            "value": 11
+          },
+          "height": {
+            "value": 22
+          },
+          "cornerRadius": {
+            "value": 11
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "fillOpacity": {
+            "value": 0.16
+          },
+          "stroke": {
+            "value": "#38BDF8"
+          },
+          "strokeOpacity": {
+            "value": 0.55
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1 * (cardW + gap) + cardW - 80"
+          },
+          "y": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(clmP, '.1%') + ' Claim Rate'"
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 58
+          },
+          "text": {
+            "signal": "'£' + format(avgClm, ',.2f')"
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "fontSize": {
+            "value": 25
+          },
+          "fontWeight": {
+            "value": 900
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "1 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 78
+          },
+          "text": {
+            "signal": "'Average payout per Delay Repay request'"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 600
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "2 * (cardW + gap)"
+          },
+          "width": {
+            "signal": "cardW"
+          },
+          "y": {
+            "value": 2
+          },
+          "height": {
+            "signal": "height - 4"
+          },
+          "cornerRadius": {
+            "value": 12
+          },
+          "fill": {
+            "value": "rgba(11, 18, 34, 0.80)"
+          },
+          "stroke": {
+            "value": "rgba(148, 163, 184, 0.24)"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "2 * (cardW + gap) + 12"
+          },
+          "width": {
+            "signal": "max(20, cardW - 24)"
+          },
+          "y": {
+            "value": 2
+          },
+          "height": {
+            "value": 3.5
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#FF7A1A"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "2 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "CONTROLLABLE LOSS"
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "2 * (cardW + gap) + cardW - 146"
+          },
+          "width": {
+            "value": 132
+          },
+          "y": {
+            "value": 11
+          },
+          "height": {
+            "value": 22
+          },
+          "cornerRadius": {
+            "value": 11
+          },
+          "fill": {
+            "value": "#FF7A1A"
+          },
+          "fillOpacity": {
+            "value": 0.16
+          },
+          "stroke": {
+            "value": "#FF7A1A"
+          },
+          "strokeOpacity": {
+            "value": 0.55
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "2 * (cardW + gap) + cardW - 80"
+          },
+          "y": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "'£' + format(sCtrl, ',.0f') + ' Tech+HR'"
+          },
+          "fill": {
+            "value": "#FF7A1A"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "2 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 58
+          },
+          "text": {
+            "signal": "format(ctrlP, '.1%')"
+          },
+          "fill": {
+            "value": "#FDBA74"
+          },
+          "fontSize": {
+            "value": 25
+          },
+          "fontWeight": {
+            "value": 900
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "2 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 78
+          },
+          "text": {
+            "signal": "'Internal Mechanical & HR refund leakage'"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 600
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "3 * (cardW + gap)"
+          },
+          "width": {
+            "signal": "cardW"
+          },
+          "y": {
+            "value": 2
+          },
+          "height": {
+            "signal": "height - 4"
+          },
+          "cornerRadius": {
+            "value": 12
+          },
+          "fill": {
+            "value": "rgba(11, 18, 34, 0.80)"
+          },
+          "stroke": {
+            "value": "rgba(148, 163, 184, 0.24)"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "3 * (cardW + gap) + 12"
+          },
+          "width": {
+            "signal": "max(20, cardW - 24)"
+          },
+          "y": {
+            "value": 2
+          },
+          "height": {
+            "value": 3.5
+          },
+          "cornerRadius": {
+            "value": 2
+          },
+          "fill": {
+            "value": "#A78BFA"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "3 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "value": "STATION DEBIT LEAK"
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "3 * (cardW + gap) + cardW - 146"
+          },
+          "width": {
+            "value": 132
+          },
+          "y": {
+            "value": 11
+          },
+          "height": {
+            "value": 22
+          },
+          "cornerRadius": {
+            "value": 11
+          },
+          "fill": {
+            "value": "#A78BFA"
+          },
+          "fillOpacity": {
+            "value": 0.16
+          },
+          "stroke": {
+            "value": "#A78BFA"
+          },
+          "strokeOpacity": {
+            "value": 0.55
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "3 * (cardW + gap) + cardW - 80"
+          },
+          "y": {
+            "value": 22
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "'£' + format(sSdRf, ',.0f') + ' Refunded'"
+          },
+          "fill": {
+            "value": "#A78BFA"
+          },
+          "fontSize": {
+            "value": 10
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "3 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 58
+          },
+          "text": {
+            "signal": "format(sdLeak, '.1%')"
+          },
+          "fill": {
+            "value": "#DDD6FE"
+          },
+          "fontSize": {
+            "value": 25
+          },
+          "fontWeight": {
+            "value": 900
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "3 * (cardW + gap) + 16"
+          },
+          "y": {
+            "value": 78
+          },
+          "text": {
+            "signal": "'Station x Debit Card refund anomaly'"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 600
+          }
+        }
+      }
+    }
+  ]
+}

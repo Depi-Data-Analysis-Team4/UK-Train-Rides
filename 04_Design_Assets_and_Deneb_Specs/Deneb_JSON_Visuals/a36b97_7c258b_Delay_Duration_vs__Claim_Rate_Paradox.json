@@ -1,0 +1,444 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Delay Duration vs Refund Claim Rate Paradox Dual-Axis Combo",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 28,
+    "left": 8,
+    "bottom": 8,
+    "right": 8
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "bkt",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.DelayMinutes) && toNumber(datum.DelayMinutes) > 0 && isValid(datum['Delayed Tickets']) && toNumber(datum['Delayed Tickets']) > 0"
+        },
+        {
+          "type": "formula",
+          "as": "dm",
+          "expr": "toNumber(datum.DelayMinutes)"
+        },
+        {
+          "type": "formula",
+          "as": "lbl",
+          "expr": "datum.dm <= 15 ? '1-15m' : (datum.dm <= 30 ? '16-30m' : (datum.dm <= 45 ? '31-45m' : (datum.dm <= 60 ? '46-60m' : '>60m')))"
+        },
+        {
+          "type": "formula",
+          "as": "ord",
+          "expr": "datum.dm <= 15 ? 1 : (datum.dm <= 30 ? 2 : (datum.dm <= 45 ? 3 : (datum.dm <= 60 ? 4 : 5)))"
+        },
+        {
+          "type": "formula",
+          "as": "dl",
+          "expr": "toNumber(datum['Delayed Tickets'])"
+        },
+        {
+          "type": "formula",
+          "as": "rc",
+          "expr": "isValid(datum['Refund Requests']) ? toNumber(datum['Refund Requests']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "rf",
+          "expr": "isValid(datum['Total Refund Amount']) ? toNumber(datum['Total Refund Amount']) : 0"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "lbl",
+            "ord"
+          ],
+          "fields": [
+            "dl",
+            "rc",
+            "rf"
+          ],
+          "ops": [
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "as": [
+            "dl",
+            "rc",
+            "rf"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "rate",
+          "expr": "datum.dl > 0 ? datum.rc / datum.dl : 0"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "ord",
+            "order": "ascending"
+          }
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "band",
+      "domain": {
+        "data": "bkt",
+        "field": "lbl",
+        "sort": {
+          "field": "ord",
+          "order": "ascending"
+        }
+      },
+      "range": "width",
+      "padding": 0.3
+    },
+    {
+      "name": "yRef",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(5000, (extent(pluck(data('bkt'), 'rf'))[1] || 15000) * 1.22)"
+        }
+      ],
+      "range": "height",
+      "nice": true
+    },
+    {
+      "name": "yRate",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(0.55, (extent(pluck(data('bkt'), 'rate'))[1] || 0.5) * 1.22)"
+        }
+      ],
+      "range": "height",
+      "nice": true
+    }
+  ],
+  "axes": [
+    {
+      "orient": "bottom",
+      "scale": "x",
+      "domainColor": "rgba(255,255,255,0.2)",
+      "ticks": false,
+      "labelColor": "#F1F5F9",
+      "labelFontSize": 11,
+      "labelFontWeight": 700,
+      "labelPadding": 6
+    },
+    {
+      "orient": "left",
+      "scale": "yRef",
+      "tickCount": 4,
+      "grid": false,
+      "domain": false,
+      "ticks": false,
+      "labelColor": "#FDA4AF",
+      "labelFontSize": 10.5,
+      "format": ",.0f",
+      "title": "Refund (£)",
+      "titleColor": "#FDA4AF",
+      "titleFontSize": 10.5,
+      "labelExpr": "'£' + datum.label"
+    },
+    {
+      "orient": "right",
+      "scale": "yRate",
+      "tickCount": 4,
+      "grid": false,
+      "domain": false,
+      "ticks": false,
+      "labelColor": "#FDBA74",
+      "labelFontSize": 10.5,
+      "format": ".0%",
+      "title": "Claim Rate %",
+      "titleColor": "#FDBA74",
+      "titleFontSize": 10.5
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "from": {
+        "data": "bkt"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl"
+          },
+          "width": {
+            "scale": "x",
+            "band": 1
+          },
+          "y": {
+            "scale": "yRef",
+            "field": "rf"
+          },
+          "y2": {
+            "scale": "yRef",
+            "value": 0
+          },
+          "cornerRadiusTopLeft": {
+            "value": 6
+          },
+          "cornerRadiusTopRight": {
+            "value": 6
+          },
+          "fill": {
+            "signal": "datum.ord <= 2 ? '#FB7185' : '#38BDF8'"
+          },
+          "tooltip": {
+            "signal": "{'Delay Bracket': datum.lbl, 'Refund Loss': '£' + format(datum.rf, ',.0f'), 'Claim Rate': format(datum.rate, '.1%'), 'Delayed Trips': format(datum.dl, ',')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "bkt"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl",
+            "band": 0.5
+          },
+          "y": {
+            "scale": "yRate",
+            "field": "rate"
+          },
+          "stroke": {
+            "value": "#FF7A1A"
+          },
+          "strokeWidth": {
+            "value": 3.2
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "bkt"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl",
+            "band": 0.5
+          },
+          "y": {
+            "scale": "yRate",
+            "field": "rate"
+          },
+          "size": {
+            "value": 110
+          },
+          "fill": {
+            "value": "#FF7A1A"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 2
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "bkt"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl",
+            "band": 0.5
+          },
+          "y": {
+            "scale": "yRate",
+            "field": "rate",
+            "offset": -11
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "format(datum.rate, '.1%')"
+          },
+          "fill": {
+            "value": "#FDBA74"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "bkt"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl",
+            "band": 0.5
+          },
+          "y": {
+            "scale": "yRef",
+            "value": 0,
+            "offset": -8
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "datum.rf >= 800 ? ('£' + format(datum.rf / 1000, '.1f') + 'K') : ''"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 6
+          },
+          "y": {
+            "value": -20
+          },
+          "width": {
+            "value": 11
+          },
+          "height": {
+            "value": 11
+          },
+          "cornerRadius": {
+            "value": 3
+          },
+          "fill": {
+            "value": "#FB7185"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 22
+          },
+          "y": {
+            "value": -10
+          },
+          "text": {
+            "value": "Refund Payout (£)"
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 700
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 144
+          },
+          "y": {
+            "value": -14
+          },
+          "size": {
+            "value": 70
+          },
+          "fill": {
+            "value": "#FF7A1A"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 1.4
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 154
+          },
+          "y": {
+            "value": -10
+          },
+          "text": {
+            "value": "Claim Rate %"
+          },
+          "fill": {
+            "value": "#FDBA74"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 700
+          }
+        }
+      }
+    }
+  ]
+}

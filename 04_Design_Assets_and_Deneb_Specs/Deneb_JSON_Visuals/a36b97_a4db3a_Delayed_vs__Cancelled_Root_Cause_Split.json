@@ -1,0 +1,378 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Delayed vs Cancelled Root Cause Diverging Butterfly Chart",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 6,
+    "left": 8,
+    "bottom": 6,
+    "right": 8
+  },
+  "signals": [
+    {
+      "name": "midW",
+      "update": "clamp(width * 0.28, 120, 150)"
+    },
+    {
+      "name": "leftEnd",
+      "update": "(width - midW) / 2"
+    },
+    {
+      "name": "rightStart",
+      "update": "leftEnd + midW"
+    },
+    {
+      "name": "sideMax",
+      "update": "max(50, leftEnd - 34)"
+    },
+    {
+      "name": "maxVal",
+      "update": "max(100, max(extent(pluck(data('causes'), 'dl'))[1] || 0, extent(pluck(data('causes'), 'cn'))[1] || 0))"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "causes",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.DelayReasonStandardized) && datum.DelayReasonStandardized != 'None' && datum.DelayReasonStandardized != 'On Time'"
+        },
+        {
+          "type": "formula",
+          "as": "dl",
+          "expr": "isValid(datum['Delayed Tickets']) ? toNumber(datum['Delayed Tickets']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "cn",
+          "expr": "isValid(datum['Cancelled Tickets']) ? toNumber(datum['Cancelled Tickets']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "tot",
+          "expr": "datum.dl + datum.cn"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.tot > 0"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "tot",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rk"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.rk <= 6"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "y",
+      "type": "band",
+      "domain": {
+        "data": "causes",
+        "field": "DelayReasonStandardized",
+        "sort": {
+          "field": "rk",
+          "order": "ascending"
+        }
+      },
+      "range": [
+        28,
+        {
+          "signal": "height - 6"
+        }
+      ],
+      "padding": 0.2
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "leftEnd - 8"
+          },
+          "y": {
+            "value": 12
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "value": "◄ DELAYED"
+          },
+          "fill": {
+            "value": "#FF7A1A"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "value": 12
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "value": "ROOT CAUSE"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 700
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "rightStart + 8"
+          },
+          "y": {
+            "value": 12
+          },
+          "align": {
+            "value": "left"
+          },
+          "text": {
+            "value": "CANCELLED ►"
+          },
+          "fill": {
+            "value": "#FB7185"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "causes"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "leftEnd - (datum.dl / maxVal) * sideMax"
+          },
+          "x2": {
+            "signal": "leftEnd"
+          },
+          "y": {
+            "scale": "y",
+            "field": "DelayReasonStandardized"
+          },
+          "height": {
+            "scale": "y",
+            "band": 1
+          },
+          "cornerRadiusTopLeft": {
+            "value": 7
+          },
+          "cornerRadiusBottomLeft": {
+            "value": 7
+          },
+          "fill": {
+            "value": "#FF7A1A"
+          },
+          "tooltip": {
+            "signal": "{'Cause': datum.DelayReasonStandardized, 'Delayed': format(datum.dl, ','), 'Cancelled': format(datum.cn, ',')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "causes"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "leftEnd - (datum.dl / maxVal) * sideMax - 6"
+          },
+          "y": {
+            "scale": "y",
+            "field": "DelayReasonStandardized",
+            "band": 0.5
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(datum.dl, ',')"
+          },
+          "fill": {
+            "value": "#FDBA74"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "causes"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width / 2"
+          },
+          "y": {
+            "scale": "y",
+            "field": "DelayReasonStandardized",
+            "band": 0.5
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "DelayReasonStandardized"
+          },
+          "fill": {
+            "value": "#F8FAFC"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 700
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "causes"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "rightStart"
+          },
+          "x2": {
+            "signal": "rightStart + (datum.cn / maxVal) * sideMax"
+          },
+          "y": {
+            "scale": "y",
+            "field": "DelayReasonStandardized"
+          },
+          "height": {
+            "scale": "y",
+            "band": 1
+          },
+          "cornerRadiusTopRight": {
+            "value": 7
+          },
+          "cornerRadiusBottomRight": {
+            "value": 7
+          },
+          "fill": {
+            "value": "#FB7185"
+          },
+          "tooltip": {
+            "signal": "{'Cause': datum.DelayReasonStandardized, 'Cancelled': format(datum.cn, ','), 'Delayed': format(datum.dl, ',')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "causes"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "rightStart + (datum.cn / maxVal) * sideMax + 6"
+          },
+          "y": {
+            "scale": "y",
+            "field": "DelayReasonStandardized",
+            "band": 0.5
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(datum.cn, ',')"
+          },
+          "fill": {
+            "value": "#FDA4AF"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    }
+  ]
+}

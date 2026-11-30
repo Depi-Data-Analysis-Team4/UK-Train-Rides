@@ -1,9 +1,8 @@
-# 03 — Power BI Dashboard
+# 03 · Power BI Dashboard (`v5.1` Sharp SVG & Custom Numeric KPIs)
 
-The final interactive reporting deliverables for **UK Railway Analytics (Team 4)**.
-
-| File | Description |
-|---|---|
-| `UK_Railway_Analytics_Team4_Dashboard.pbix` | **Main Final Dashboard** — Complete Liquid Glass Power BI report featuring the 3D cover screen, 4 analytical pages, Station Deep-Dive Drill-Through, custom Station Tooltip, and live Deneb visuals. |
-| `UK_Railway_DataModel_Base.pbix` | Clean baseline Power BI file containing the Star Schema relationships and the 17 original DAX measures before visual styling. |
-| `Interactive_Web_Preview.html` | Self-contained interactive HTML preview of the Liquid Glass dashboard (opens directly in any web browser without Power BI Desktop). |
+- **`UK_Rail_Executive_Intelligence_v5.1_SharpSVG_NumericKPIs.pbix`**: Production Power BI file featuring:
+  - **6 zero-duplication analytical pages** + **Landing Page** (6 centered buttons) + **Station Deep-Dive** + **2 custom tooltips**.
+  - **5 custom 4-card Midnight Liquid Glass numeric KPI ribbons** on Pages 2–6 + **5 Global Executive KPIs** on Page 1.
+  - **49/49 Deneb visuals rendered in crisp Vector SVG** (zero pixelation at any zoom or projector resolution).
+  - **Balanced 3 + 3 top navigation** synced across all 6 analytical screens.
+- **`PowerBI_Presentation_Boost.bat`**: Optional Windows GPU/performance launcher for smooth live demos.

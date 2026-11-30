@@ -1,0 +1,477 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Route Pair x Ticket Type Share Heatmap",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 6,
+    "left": 6,
+    "bottom": 6,
+    "right": 8
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "stLut",
+      "values": [
+        {
+          "k": 1,
+          "name": "Birmingham New Street",
+          "short": "Birmingham"
+        },
+        {
+          "k": 2,
+          "name": "Bristol Temple Meads",
+          "short": "Bristol"
+        },
+        {
+          "k": 3,
+          "name": "Cardiff Central",
+          "short": "Cardiff Central"
+        },
+        {
+          "k": 4,
+          "name": "Coventry",
+          "short": "Coventry"
+        },
+        {
+          "k": 5,
+          "name": "Crewe",
+          "short": "Crewe"
+        },
+        {
+          "k": 6,
+          "name": "Didcot",
+          "short": "Didcot"
+        },
+        {
+          "k": 7,
+          "name": "Doncaster",
+          "short": "Doncaster"
+        },
+        {
+          "k": 8,
+          "name": "Durham",
+          "short": "Durham"
+        },
+        {
+          "k": 9,
+          "name": "Edinburgh Waverley",
+          "short": "Edinburgh"
+        },
+        {
+          "k": 10,
+          "name": "Leeds",
+          "short": "Leeds"
+        },
+        {
+          "k": 11,
+          "name": "Leicester",
+          "short": "Leicester"
+        },
+        {
+          "k": 12,
+          "name": "Liverpool Lime Street",
+          "short": "Liverpool"
+        },
+        {
+          "k": 13,
+          "name": "London Euston",
+          "short": "Ldn Euston"
+        },
+        {
+          "k": 14,
+          "name": "London Kings Cross",
+          "short": "Ldn Kings X"
+        },
+        {
+          "k": 15,
+          "name": "London Paddington",
+          "short": "Ldn Paddington"
+        },
+        {
+          "k": 16,
+          "name": "London St Pancras",
+          "short": "Ldn St Pan"
+        },
+        {
+          "k": 17,
+          "name": "London Waterloo",
+          "short": "Ldn Waterloo"
+        },
+        {
+          "k": 18,
+          "name": "Manchester Piccadilly",
+          "short": "Manchester"
+        },
+        {
+          "k": 19,
+          "name": "Nottingham",
+          "short": "Nottingham"
+        },
+        {
+          "k": 20,
+          "name": "Nuneaton",
+          "short": "Nuneaton"
+        },
+        {
+          "k": 21,
+          "name": "Oxford",
+          "short": "Oxford"
+        },
+        {
+          "k": 22,
+          "name": "Peterborough",
+          "short": "Peterborough"
+        },
+        {
+          "k": 23,
+          "name": "Reading",
+          "short": "Reading"
+        },
+        {
+          "k": 24,
+          "name": "Sheffield",
+          "short": "Sheffield"
+        },
+        {
+          "k": 25,
+          "name": "Stafford",
+          "short": "Stafford"
+        },
+        {
+          "k": 26,
+          "name": "Swindon",
+          "short": "Swindon"
+        },
+        {
+          "k": 27,
+          "name": "Tamworth",
+          "short": "Tamworth"
+        },
+        {
+          "k": 28,
+          "name": "Wakefield",
+          "short": "Wakefield"
+        },
+        {
+          "k": 29,
+          "name": "Warrington",
+          "short": "Warrington"
+        },
+        {
+          "k": 30,
+          "name": "Wolverhampton",
+          "short": "Wolverhampton"
+        },
+        {
+          "k": 31,
+          "name": "York",
+          "short": "York"
+        }
+      ]
+    },
+    {
+      "name": "rt",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.DepartureStationKey) && isValid(datum.StationName) && isValid(datum.TicketType) && toNumber(datum['Total Tickets']) > 0"
+        },
+        {
+          "type": "formula",
+          "as": "depK",
+          "expr": "toNumber(datum.DepartureStationKey)"
+        },
+        {
+          "type": "lookup",
+          "from": "stLut",
+          "key": "k",
+          "fields": [
+            "depK"
+          ],
+          "values": [
+            "short"
+          ],
+          "as": [
+            "depS"
+          ]
+        },
+        {
+          "type": "lookup",
+          "from": "stLut",
+          "key": "name",
+          "fields": [
+            "StationName"
+          ],
+          "values": [
+            "short"
+          ],
+          "as": [
+            "arrS"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "route",
+          "expr": "(isValid(datum.depS) ? datum.depS : toString(datum.depK)) + ' → ' + (isValid(datum.arrS) ? datum.arrS : datum.StationName)"
+        },
+        {
+          "type": "formula",
+          "as": "tkt",
+          "expr": "toNumber(datum['Total Tickets'])"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "route",
+            "TicketType"
+          ],
+          "fields": [
+            "tkt"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "tkt"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "groupby": [
+            "route"
+          ],
+          "fields": [
+            "tkt"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "rtTot"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "share",
+          "expr": "datum.rtTot > 0 ? datum.tkt / datum.rtTot : 0"
+        }
+      ]
+    },
+    {
+      "name": "topRt",
+      "source": "rt",
+      "transform": [
+        {
+          "type": "aggregate",
+          "groupby": [
+            "route"
+          ],
+          "fields": [
+            "tkt"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "tot"
+          ]
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "tot",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rk"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.rk <= 6"
+        }
+      ]
+    },
+    {
+      "name": "cells",
+      "source": "rt",
+      "transform": [
+        {
+          "type": "lookup",
+          "from": "topRt",
+          "key": "route",
+          "fields": [
+            "route"
+          ],
+          "values": [
+            "rk"
+          ],
+          "as": [
+            "rk"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "isValid(datum.rk)"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "band",
+      "domain": [
+        "Advance",
+        "Off-Peak",
+        "Anytime"
+      ],
+      "range": "width",
+      "padding": 0.1
+    },
+    {
+      "name": "y",
+      "type": "band",
+      "domain": {
+        "data": "topRt",
+        "field": "route",
+        "sort": {
+          "field": "rk",
+          "order": "ascending"
+        }
+      },
+      "range": "height",
+      "padding": 0.12
+    },
+    {
+      "name": "c",
+      "type": "linear",
+      "domain": [
+        0,
+        0.7
+      ],
+      "range": [
+        "#0F1E38",
+        "#38BDF8",
+        "#34D399"
+      ]
+    }
+  ],
+  "axes": [
+    {
+      "orient": "top",
+      "scale": "x",
+      "domain": false,
+      "ticks": false,
+      "labelColor": "#F1F5F9",
+      "labelFontSize": 11.5,
+      "labelFontWeight": 800,
+      "labelPadding": 6
+    },
+    {
+      "orient": "left",
+      "scale": "y",
+      "domain": false,
+      "ticks": false,
+      "labelColor": "#E2E8F0",
+      "labelFontSize": 10.5,
+      "labelFontWeight": 700,
+      "labelPadding": 6
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "from": {
+        "data": "cells"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "TicketType"
+          },
+          "width": {
+            "scale": "x",
+            "band": 1
+          },
+          "y": {
+            "scale": "y",
+            "field": "route"
+          },
+          "height": {
+            "scale": "y",
+            "band": 1
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "fill": {
+            "signal": "datum.TicketType == 'Advance' ? 'rgba(52, 211, 153, 0.22)' : (datum.TicketType == 'Off-Peak' ? 'rgba(56, 189, 248, 0.22)' : 'rgba(255, 122, 26, 0.20)')"
+          },
+          "tooltip": {
+            "signal": "{'Corridor': datum.route, 'Ticket Type': datum.TicketType, 'Share': format(datum.share, '.1%'), 'Tickets': format(datum.tkt, ',')}"
+          },
+          "stroke": {
+            "signal": "datum.TicketType == 'Advance' ? 'rgba(52, 211, 153, 0.55)' : (datum.TicketType == 'Off-Peak' ? 'rgba(56, 189, 248, 0.55)' : 'rgba(255, 122, 26, 0.55)')"
+          },
+          "strokeWidth": {
+            "value": 1.3
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "cells"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "TicketType",
+            "band": 0.5
+          },
+          "y": {
+            "scale": "y",
+            "field": "route",
+            "band": 0.5
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(datum.share, '.0%') + ' (' + format(datum.tkt, ',') + ')'"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          }
+        }
+      }
+    }
+  ]
+}

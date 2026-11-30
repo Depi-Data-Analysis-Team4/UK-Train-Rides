@@ -1,0 +1,366 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Time of Day Volume and On-Time Punctuality Dip Dual Combo",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 28,
+    "left": 8,
+    "bottom": 8,
+    "right": 8
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "pods",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.PartOfDay) && datum.PartOfDay != 'Not Applicable' && toNumber(datum['Total Tickets']) > 0"
+        },
+        {
+          "type": "formula",
+          "as": "lbl",
+          "expr": "indexof(datum.PartOfDay, 'Morning Peak') >= 0 ? 'Morning' : (indexof(datum.PartOfDay, 'Midday') >= 0 ? 'Midday' : (indexof(datum.PartOfDay, 'Afternoon') >= 0 ? 'Afternoon' : (indexof(datum.PartOfDay, 'Evening Peak') >= 0 ? 'Eve Peak' : (indexof(datum.PartOfDay, 'Evening') >= 0 ? 'Evening' : 'Night'))))"
+        },
+        {
+          "type": "formula",
+          "as": "ord",
+          "expr": "indexof(datum.PartOfDay, 'Morning Peak') >= 0 ? 1 : (indexof(datum.PartOfDay, 'Midday') >= 0 ? 2 : (indexof(datum.PartOfDay, 'Afternoon') >= 0 ? 3 : (indexof(datum.PartOfDay, 'Evening Peak') >= 0 ? 4 : (indexof(datum.PartOfDay, 'Evening') >= 0 ? 5 : 6))))"
+        },
+        {
+          "type": "formula",
+          "as": "tkt",
+          "expr": "toNumber(datum['Total Tickets'])"
+        },
+        {
+          "type": "formula",
+          "as": "ot",
+          "expr": "isValid(datum['On-Time %']) ? toNumber(datum['On-Time %']) : 0"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "ord",
+            "order": "ascending"
+          }
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "band",
+      "domain": {
+        "data": "pods",
+        "field": "lbl",
+        "sort": {
+          "field": "ord",
+          "order": "ascending"
+        }
+      },
+      "range": "width",
+      "padding": 0.22
+    },
+    {
+      "name": "yTkt",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(1000, (extent(pluck(data('pods'), 'tkt'))[1] || 5000) * 1.22)"
+        }
+      ],
+      "range": "height",
+      "nice": true
+    },
+    {
+      "name": "yOt",
+      "type": "linear",
+      "domain": [
+        0.78,
+        1.01
+      ],
+      "range": "height"
+    }
+  ],
+  "axes": [
+    {
+      "orient": "bottom",
+      "scale": "x",
+      "domainColor": "rgba(255,255,255,0.2)",
+      "ticks": false,
+      "labelColor": "#F1F5F9",
+      "labelFontSize": 10.5,
+      "labelFontWeight": 700,
+      "labelAngle": 0,
+      "labelAlign": "center"
+    },
+    {
+      "orient": "left",
+      "scale": "yTkt",
+      "tickCount": 4,
+      "grid": false,
+      "domain": false,
+      "ticks": false,
+      "labelColor": "#7DD3FC",
+      "labelFontSize": 10,
+      "format": ",.0f"
+    },
+    {
+      "orient": "right",
+      "scale": "yOt",
+      "tickCount": 4,
+      "grid": false,
+      "domain": false,
+      "ticks": false,
+      "labelColor": "#6EE7B7",
+      "labelFontSize": 10,
+      "format": ".0%"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "from": {
+        "data": "pods"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl"
+          },
+          "width": {
+            "scale": "x",
+            "band": 1
+          },
+          "y": {
+            "scale": "yTkt",
+            "field": "tkt"
+          },
+          "y2": {
+            "scale": "yTkt",
+            "value": 0
+          },
+          "cornerRadiusTopLeft": {
+            "value": 6
+          },
+          "cornerRadiusTopRight": {
+            "value": 6
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "fillOpacity": {
+            "value": 0.65
+          },
+          "tooltip": {
+            "signal": "{'Period': datum.PartOfDay, 'Tickets': format(datum.tkt, ','), 'On-Time %': format(datum.ot, '.1%')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "pods"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl",
+            "band": 0.5
+          },
+          "y": {
+            "scale": "yOt",
+            "field": "ot"
+          },
+          "stroke": {
+            "value": "#34D399"
+          },
+          "strokeWidth": {
+            "value": 3.2
+          },
+          "interpolate": {
+            "value": "monotone"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "pods"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl",
+            "band": 0.5
+          },
+          "y": {
+            "scale": "yOt",
+            "field": "ot"
+          },
+          "size": {
+            "value": 110
+          },
+          "fill": {
+            "signal": "datum.ot < 0.88 ? '#FB7185' : '#34D399'"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 2
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "pods"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "lbl",
+            "band": 0.5
+          },
+          "y": {
+            "scale": "yOt",
+            "field": "ot",
+            "offset": -11
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "format(datum.ot, '.1%')"
+          },
+          "fill": {
+            "signal": "datum.ot < 0.88 ? '#FDA4AF' : '#6EE7B7'"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 6
+          },
+          "y": {
+            "value": -20
+          },
+          "width": {
+            "value": 11
+          },
+          "height": {
+            "value": 11
+          },
+          "cornerRadius": {
+            "value": 3
+          },
+          "fill": {
+            "value": "#38BDF8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 22
+          },
+          "y": {
+            "value": -10
+          },
+          "text": {
+            "value": "Total Tickets"
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 700
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 118
+          },
+          "y": {
+            "value": -14
+          },
+          "size": {
+            "value": 70
+          },
+          "fill": {
+            "value": "#34D399"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 1.4
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 128
+          },
+          "y": {
+            "value": -10
+          },
+          "text": {
+            "value": "On-Time %"
+          },
+          "fill": {
+            "value": "#6EE7B7"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 700
+          }
+        }
+      }
+    }
+  ]
+}

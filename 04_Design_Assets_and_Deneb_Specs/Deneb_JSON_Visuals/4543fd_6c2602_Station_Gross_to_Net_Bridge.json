@@ -1,0 +1,361 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "5-Bar Gross-to-Net Revenue Waterfall Bridge (Standard + First Class -> Gross -> Refunds -> Net) — Dark Liquid Glass",
+  "background": "transparent",
+  "autosize": {
+    "type": "none"
+  },
+  "padding": {
+    "top": 12,
+    "left": 6,
+    "bottom": 6,
+    "right": 10
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "agg",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "formula",
+          "as": "cls",
+          "expr": "lower(toString(datum.TicketClass || ''))"
+        },
+        {
+          "type": "formula",
+          "as": "sVal",
+          "expr": "isValid(datum['Recorded Ticket Sales']) ? toNumber(datum['Recorded Ticket Sales']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "rVal",
+          "expr": "isValid(datum['Total Refund Amount']) ? toNumber(datum['Total Refund Amount']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "nVal",
+          "expr": "isValid(datum['Net Revenue']) ? toNumber(datum['Net Revenue']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "stdPart",
+          "expr": "indexof(datum.cls, 'first') >= 0 ? 0 : datum.sVal"
+        },
+        {
+          "type": "formula",
+          "as": "fcPart",
+          "expr": "indexof(datum.cls, 'first') >= 0 ? datum.sVal : 0"
+        },
+        {
+          "type": "aggregate",
+          "fields": [
+            "stdPart",
+            "fcPart",
+            "sVal",
+            "rVal",
+            "nVal"
+          ],
+          "ops": [
+            "sum",
+            "sum",
+            "sum",
+            "sum",
+            "sum"
+          ],
+          "as": [
+            "stdSales",
+            "fcSales",
+            "grossSales",
+            "refunds",
+            "netRev"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "values": [
+        {
+          "idx": 1,
+          "label": "Standard Class",
+          "col": "#38BDF8",
+          "txtCol": "#7DD3FC"
+        },
+        {
+          "idx": 2,
+          "label": "First Class",
+          "col": "#818CF8",
+          "txtCol": "#A5B4FC"
+        },
+        {
+          "idx": 3,
+          "label": "Gross Sales",
+          "col": "#0284C7",
+          "txtCol": "#BAE6FD"
+        },
+        {
+          "idx": 4,
+          "label": "Delay Refunds",
+          "col": "#F43F5E",
+          "txtCol": "#FDA4AF"
+        },
+        {
+          "idx": 5,
+          "label": "Net Revenue",
+          "col": "#34D399",
+          "txtCol": "#6EE7B7"
+        }
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "stdS",
+          "expr": "length(data('agg')) > 0 ? data('agg')[0].stdSales : 0"
+        },
+        {
+          "type": "formula",
+          "as": "fcS",
+          "expr": "length(data('agg')) > 0 ? data('agg')[0].fcSales : 0"
+        },
+        {
+          "type": "formula",
+          "as": "grS",
+          "expr": "length(data('agg')) > 0 ? data('agg')[0].grossSales : 0"
+        },
+        {
+          "type": "formula",
+          "as": "refS",
+          "expr": "length(data('agg')) > 0 ? data('agg')[0].refunds : 0"
+        },
+        {
+          "type": "formula",
+          "as": "netS",
+          "expr": "length(data('agg')) > 0 ? data('agg')[0].netRev : 0"
+        },
+        {
+          "type": "formula",
+          "as": "y0",
+          "expr": "datum.idx == 1 ? 0 : (datum.idx == 2 ? datum.stdS : (datum.idx == 3 ? 0 : (datum.idx == 4 ? datum.netS : 0)))"
+        },
+        {
+          "type": "formula",
+          "as": "y1",
+          "expr": "datum.idx == 1 ? datum.stdS : (datum.idx == 2 ? datum.grS : (datum.idx == 3 ? datum.grS : (datum.idx == 4 ? datum.grS : datum.netS)))"
+        },
+        {
+          "type": "formula",
+          "as": "valLbl",
+          "expr": "datum.idx == 1 ? '£' + format(datum.stdS, ',.0f') : (datum.idx == 2 ? '+£' + format(datum.fcS, ',.0f') : (datum.idx == 3 ? '£' + format(datum.grS, ',.0f') : (datum.idx == 4 ? '-£' + format(datum.refS, ',.0f') : '£' + format(datum.netS, ',.0f'))))"
+        }
+      ]
+    },
+    {
+      "name": "connectors",
+      "values": [
+        {
+          "from": "Standard Class",
+          "to": "First Class",
+          "k": "std"
+        },
+        {
+          "from": "First Class",
+          "to": "Gross Sales",
+          "k": "gr"
+        },
+        {
+          "from": "Gross Sales",
+          "to": "Delay Refunds",
+          "k": "gr"
+        },
+        {
+          "from": "Delay Refunds",
+          "to": "Net Revenue",
+          "k": "net"
+        }
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "yVal",
+          "expr": "length(data('agg')) == 0 ? 0 : (datum.k == 'std' ? data('agg')[0].stdSales : (datum.k == 'gr' ? data('agg')[0].grossSales : data('agg')[0].netRev))"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "band",
+      "domain": [
+        "Standard Class",
+        "First Class",
+        "Gross Sales",
+        "Delay Refunds",
+        "Net Revenue"
+      ],
+      "range": [
+        52,
+        {
+          "signal": "width - 10"
+        }
+      ],
+      "paddingInner": 0.34,
+      "paddingOuter": 0.16
+    },
+    {
+      "name": "y",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(100, (length(data('agg')) > 0 ? data('agg')[0].grossSales : 100) * 1.16)"
+        }
+      ],
+      "range": [
+        {
+          "signal": "height - 30"
+        },
+        20
+      ],
+      "nice": true
+    }
+  ],
+  "axes": [
+    {
+      "orient": "left",
+      "scale": "y",
+      "offset": -52,
+      "tickCount": 4,
+      "grid": false,
+      "labelColor": "#94A3B8",
+      "labelFontSize": 11,
+      "domainColor": "rgba(255,255,255,0.18)",
+      "tickColor": "rgba(255,255,255,0.18)",
+      "labelExpr": "'£' + format(datum.value, '~s')"
+    },
+    {
+      "orient": "bottom",
+      "scale": "x",
+      "offset": -30,
+      "grid": false,
+      "labelColor": "#F8FAFC",
+      "labelFontSize": 11,
+      "labelFontWeight": 700,
+      "domainColor": "rgba(255,255,255,0.18)",
+      "tickSize": 0,
+      "labelPadding": 8
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "from": {
+        "data": "connectors"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.from) + bandwidth('x')"
+          },
+          "x2": {
+            "signal": "scale('x', datum.to)"
+          },
+          "y": {
+            "scale": "y",
+            "field": "yVal"
+          },
+          "stroke": {
+            "value": "#94A3B8"
+          },
+          "strokeWidth": {
+            "value": 1.1
+          },
+          "strokeDash": {
+            "value": [
+              3,
+              3
+            ]
+          },
+          "strokeOpacity": {
+            "value": 0.55
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "steps"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "label"
+          },
+          "width": {
+            "scale": "x",
+            "band": 1
+          },
+          "y": {
+            "scale": "y",
+            "field": "y1"
+          },
+          "y2": {
+            "scale": "y",
+            "field": "y0"
+          },
+          "fill": {
+            "field": "col"
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "tooltip": {
+            "signal": "{'Stage': datum.label, 'Amount': datum.valLbl}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "steps"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.label) + bandwidth('x') / 2"
+          },
+          "y": {
+            "signal": "scale('y', datum.y1) - 8"
+          },
+          "align": {
+            "value": "center"
+          },
+          "baseline": {
+            "value": "bottom"
+          },
+          "text": {
+            "field": "valLbl"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 800
+          },
+          "fill": {
+            "field": "txtCol"
+          }
+        }
+      }
+    }
+  ]
+}

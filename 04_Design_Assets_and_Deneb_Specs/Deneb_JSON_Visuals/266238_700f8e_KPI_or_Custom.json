@@ -1,0 +1,347 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Executive 80/20 Station Revenue Pareto Curve (Live Power BI Deneb Spec)",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 14,
+    "left": 8,
+    "bottom": 10,
+    "right": 10
+  },
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "topS",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.StationName) && isValid(datum['Recorded Ticket Sales']) && toNumber(datum['Recorded Ticket Sales']) > 0"
+        },
+        {
+          "type": "formula",
+          "as": "sales",
+          "expr": "toNumber(datum['Recorded Ticket Sales'])"
+        },
+        {
+          "type": "formula",
+          "as": "origCum",
+          "expr": "isValid(datum['Recorded Ticket Sales']) ? toNumber(datum['Recorded Ticket Sales']) : 0"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "sales",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number",
+            "sum"
+          ],
+          "fields": [
+            null,
+            "sales"
+          ],
+          "as": [
+            "rank",
+            "runSales"
+          ]
+        },
+        {
+          "type": "joinaggregate",
+          "fields": [
+            "sales"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "allSales"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "cumPct",
+          "expr": "datum.allSales > 0 ? datum.runSales / datum.allSales : datum.origCum"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.rank <= 6"
+        },
+        {
+          "type": "formula",
+          "as": "shortName",
+          "expr": "replace(replace(replace(replace(datum.StationName, 'London ', ''), ' New Street', ''), ' Piccadilly', ''), ' Lime Street', '')"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "x",
+      "type": "band",
+      "domain": {
+        "data": "topS",
+        "field": "shortName"
+      },
+      "range": [
+        44,
+        {
+          "signal": "width - 36"
+        }
+      ],
+      "padding": 0.28
+    },
+    {
+      "name": "yRev",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(100, (extent(pluck(data('topS'), 'sales'))[1] || 100) * 1.18)"
+        }
+      ],
+      "range": [
+        {
+          "signal": "height - 28"
+        },
+        16
+      ],
+      "nice": true
+    },
+    {
+      "name": "yPct",
+      "type": "linear",
+      "domain": [
+        0,
+        1
+      ],
+      "range": [
+        {
+          "signal": "height - 28"
+        },
+        16
+      ]
+    },
+    {
+      "name": "barCol",
+      "type": "ordinal",
+      "domain": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "range": [
+        "#38BDF8",
+        "#60A5FA",
+        "#34D399",
+        "#60A5FA",
+        "#38BDF8",
+        "#7DD3FC"
+      ]
+    }
+  ],
+  "axes": [
+    {
+      "orient": "left",
+      "scale": "yRev",
+      "offset": -44,
+      "tickCount": 4,
+      "grid": false,
+      "labelColor": "#94A3B8",
+      "domainColor": "#1E293B",
+      "labelExpr": "'£' + format(datum.value / 1000, '.0f') + 'K'"
+    },
+    {
+      "orient": "right",
+      "scale": "yPct",
+      "offset": -36,
+      "tickCount": 4,
+      "grid": false,
+      "labelColor": "#FB923C",
+      "domainColor": "#1E293B",
+      "format": ".0%"
+    },
+    {
+      "orient": "bottom",
+      "scale": "x",
+      "labelColor": "#F8FAFC",
+      "labelFontWeight": 600,
+      "labelFontSize": 11,
+      "domainColor": "#1E293B"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 46
+          },
+          "x2": {
+            "signal": "width - 38"
+          },
+          "y": {
+            "scale": "yPct",
+            "value": 0.8
+          },
+          "stroke": {
+            "value": "#FB923C"
+          },
+          "strokeWidth": {
+            "value": 1.3
+          },
+          "strokeDash": {
+            "value": [
+              4,
+              3
+            ]
+          },
+          "opacity": {
+            "value": 0.75
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "topS"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "shortName"
+          },
+          "width": {
+            "scale": "x",
+            "band": 1
+          },
+          "y": {
+            "scale": "yRev",
+            "field": "sales"
+          },
+          "y2": {
+            "signal": "height - 28"
+          },
+          "cornerRadiusTopLeft": {
+            "value": 5
+          },
+          "cornerRadiusTopRight": {
+            "value": 5
+          },
+          "fill": {
+            "scale": "barCol",
+            "field": "rank"
+          },
+          "tooltip": {
+            "signal": "{'Station': datum.StationName, 'Sales': '£' + format(datum.sales, ',.0f'), 'Cumulative Share': format(datum.cumPct, '.1%')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "line",
+      "from": {
+        "data": "topS"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.shortName) + bandwidth('x') / 2"
+          },
+          "y": {
+            "scale": "yPct",
+            "field": "cumPct"
+          },
+          "interpolate": {
+            "value": "monotone"
+          },
+          "stroke": {
+            "value": "#FB923C"
+          },
+          "strokeWidth": {
+            "value": 2.8
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "topS"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.shortName) + bandwidth('x') / 2"
+          },
+          "y": {
+            "scale": "yPct",
+            "field": "cumPct"
+          },
+          "size": {
+            "value": 110
+          },
+          "fill": {
+            "value": "#FB923C"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 2
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "topS"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.shortName) + bandwidth('x') / 2"
+          },
+          "y": {
+            "signal": "scale('yPct', datum.cumPct) - 10"
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "format(datum.cumPct, '.0%')"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12.0
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#FB923C"
+          }
+        }
+      }
+    }
+  ]
+}

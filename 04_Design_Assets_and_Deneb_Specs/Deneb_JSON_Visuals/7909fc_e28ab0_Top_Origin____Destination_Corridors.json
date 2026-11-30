@@ -1,0 +1,530 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Top 7 Origin -> Destination Corridor Rail-Flow Board (Zero Empty Holes)",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 8,
+    "left": 8,
+    "bottom": 8,
+    "right": 12
+  },
+  "signals": [
+    {
+      "name": "lblW",
+      "update": "clamp(width * 0.49, 232, 268)"
+    },
+    {
+      "name": "valW",
+      "update": "66"
+    },
+    {
+      "name": "barMax",
+      "update": "max(80, width - lblW - valW - 14)"
+    },
+    {
+      "name": "maxTkt",
+      "update": "max(100, extent(pluck(data('topCorrs'), 'tkt'))[1] || 100)"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "stLut",
+      "values": [
+        {
+          "k": 1,
+          "name": "Birmingham New Street",
+          "short": "Birmingham"
+        },
+        {
+          "k": 2,
+          "name": "Bristol Temple Meads",
+          "short": "Bristol"
+        },
+        {
+          "k": 3,
+          "name": "Cardiff Central",
+          "short": "Cardiff Central"
+        },
+        {
+          "k": 4,
+          "name": "Coventry",
+          "short": "Coventry"
+        },
+        {
+          "k": 5,
+          "name": "Crewe",
+          "short": "Crewe"
+        },
+        {
+          "k": 6,
+          "name": "Didcot",
+          "short": "Didcot"
+        },
+        {
+          "k": 7,
+          "name": "Doncaster",
+          "short": "Doncaster"
+        },
+        {
+          "k": 8,
+          "name": "Durham",
+          "short": "Durham"
+        },
+        {
+          "k": 9,
+          "name": "Edinburgh Waverley",
+          "short": "Edinburgh"
+        },
+        {
+          "k": 10,
+          "name": "Leeds",
+          "short": "Leeds"
+        },
+        {
+          "k": 11,
+          "name": "Leicester",
+          "short": "Leicester"
+        },
+        {
+          "k": 12,
+          "name": "Liverpool Lime Street",
+          "short": "Liverpool"
+        },
+        {
+          "k": 13,
+          "name": "London Euston",
+          "short": "Ldn Euston"
+        },
+        {
+          "k": 14,
+          "name": "London Kings Cross",
+          "short": "Ldn Kings X"
+        },
+        {
+          "k": 15,
+          "name": "London Paddington",
+          "short": "Ldn Paddington"
+        },
+        {
+          "k": 16,
+          "name": "London St Pancras",
+          "short": "Ldn St Pancras"
+        },
+        {
+          "k": 17,
+          "name": "London Waterloo",
+          "short": "Ldn Waterloo"
+        },
+        {
+          "k": 18,
+          "name": "Manchester Piccadilly",
+          "short": "Manchester"
+        },
+        {
+          "k": 19,
+          "name": "Nottingham",
+          "short": "Nottingham"
+        },
+        {
+          "k": 20,
+          "name": "Nuneaton",
+          "short": "Nuneaton"
+        },
+        {
+          "k": 21,
+          "name": "Oxford",
+          "short": "Oxford"
+        },
+        {
+          "k": 22,
+          "name": "Peterborough",
+          "short": "Peterborough"
+        },
+        {
+          "k": 23,
+          "name": "Reading",
+          "short": "Reading"
+        },
+        {
+          "k": 24,
+          "name": "Sheffield",
+          "short": "Sheffield"
+        },
+        {
+          "k": 25,
+          "name": "Stafford",
+          "short": "Stafford"
+        },
+        {
+          "k": 26,
+          "name": "Swindon",
+          "short": "Swindon"
+        },
+        {
+          "k": 27,
+          "name": "Tamworth",
+          "short": "Tamworth"
+        },
+        {
+          "k": 28,
+          "name": "Wakefield",
+          "short": "Wakefield"
+        },
+        {
+          "k": 29,
+          "name": "Warrington",
+          "short": "Warrington"
+        },
+        {
+          "k": 30,
+          "name": "Wolverhampton",
+          "short": "Wolverhampton"
+        },
+        {
+          "k": 31,
+          "name": "York",
+          "short": "York"
+        }
+      ]
+    },
+    {
+      "name": "topCorrs",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.DepartureStationKey) && isValid(datum.StationName) && toNumber(datum['Total Tickets']) > 0"
+        },
+        {
+          "type": "formula",
+          "as": "depK",
+          "expr": "toNumber(datum.DepartureStationKey)"
+        },
+        {
+          "type": "formula",
+          "as": "tkt",
+          "expr": "toNumber(datum['Total Tickets'])"
+        },
+        {
+          "type": "lookup",
+          "from": "stLut",
+          "key": "k",
+          "fields": [
+            "depK"
+          ],
+          "values": [
+            "short"
+          ],
+          "as": [
+            "depS"
+          ]
+        },
+        {
+          "type": "lookup",
+          "from": "stLut",
+          "key": "name",
+          "fields": [
+            "StationName"
+          ],
+          "values": [
+            "short"
+          ],
+          "as": [
+            "arrS"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "route",
+          "expr": "(isValid(datum.depS) ? datum.depS : toString(datum.depK)) + '  →  ' + (isValid(datum.arrS) ? datum.arrS : datum.StationName)"
+        },
+        {
+          "type": "aggregate",
+          "groupby": [
+            "route"
+          ],
+          "fields": [
+            "tkt"
+          ],
+          "ops": [
+            "sum"
+          ],
+          "as": [
+            "tkt"
+          ]
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "tkt",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rk"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.rk <= 7"
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "y",
+      "type": "band",
+      "domain": {
+        "data": "topCorrs",
+        "field": "route",
+        "sort": {
+          "field": "rk",
+          "order": "ascending"
+        }
+      },
+      "range": [
+        24,
+        {
+          "signal": "height - 4"
+        }
+      ],
+      "padding": 0.22
+    }
+  ],
+  "marks": [
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 4
+          },
+          "y": {
+            "value": 10
+          },
+          "text": {
+            "value": "ORIGIN  →  DESTINATION"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 4"
+          },
+          "y": {
+            "value": 10
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "value": "TICKETS"
+          },
+          "fill": {
+            "value": "#94A3B8"
+          },
+          "fontSize": {
+            "value": 10.5
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "topCorrs"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "x2": {
+            "signal": "width"
+          },
+          "y": {
+            "scale": "y",
+            "field": "route"
+          },
+          "height": {
+            "scale": "y",
+            "band": 1
+          },
+          "cornerRadius": {
+            "value": 7
+          },
+          "fill": {
+            "value": "rgba(15, 23, 42, 0.58)"
+          },
+          "stroke": {
+            "value": "rgba(56, 189, 248, 0.16)"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "topCorrs"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 10
+          },
+          "y": {
+            "scale": "y",
+            "field": "route",
+            "band": 0.5
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "route"
+          },
+          "fill": {
+            "value": "#F8FAFC"
+          },
+          "fontSize": {
+            "value": 11
+          },
+          "fontWeight": {
+            "value": 700
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "topCorrs"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lblW"
+          },
+          "width": {
+            "signal": "barMax"
+          },
+          "yc": {
+            "scale": "y",
+            "field": "route",
+            "band": 0.5
+          },
+          "height": {
+            "value": 12
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "fill": {
+            "value": "rgba(51, 65, 85, 0.45)"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "topCorrs"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "lblW"
+          },
+          "width": {
+            "signal": "max(8, (datum.tkt / maxTkt) * barMax)"
+          },
+          "yc": {
+            "scale": "y",
+            "field": "route",
+            "band": 0.5
+          },
+          "height": {
+            "value": 12
+          },
+          "cornerRadius": {
+            "value": 6
+          },
+          "fill": {
+            "signal": "datum.rk == 1 ? '#FF7A1A' : (datum.rk <= 3 ? '#38BDF8' : '#34D399')"
+          },
+          "tooltip": {
+            "signal": "{'Corridor': datum.route, 'Tickets': format(datum.tkt, ',')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "topCorrs"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 8"
+          },
+          "y": {
+            "scale": "y",
+            "field": "route",
+            "band": 0.5
+          },
+          "align": {
+            "value": "right"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "format(datum.tkt, ',')"
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "fontSize": {
+            "value": 11.5
+          },
+          "fontWeight": {
+            "value": 800
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "All 5 Dark Liquid Glass KPI Cards in ONE Single Fast Deneb Visual (5x Fewer Iframes!)",
+  "background": "transparent",
+  "autosize": {
+    "type": "none"
+  },
+  "padding": 0,
+  "signals": [
+    {
+      "name": "gap",
+      "value": 16
+    },
+    {
+      "name": "cardW",
+      "update": "(width - gap * 4) / 5"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "cards",
+      "values": [
+        {
+          "idx": 0,
+          "title": "TOTAL TICKETS",
+          "accent": "#38BDF8",
+          "numCol": "#7DD3FC",
+          "pillBg": "#082F49",
+          "pillTxt": "#7DD3FC"
+        },
+        {
+          "idx": 1,
+          "title": "ON-TIME RATE",
+          "accent": "#34D399",
+          "numCol": "#6EE7B7",
+          "pillBg": "#063729",
+          "pillTxt": "#6EE7B7"
+        },
+        {
+          "idx": 2,
+          "title": "DISRUPTION",
+          "accent": "#F43F5E",
+          "numCol": "#FDA4AF",
+          "pillBg": "#3B0A18",
+          "pillTxt": "#FDA4AF"
+        },
+        {
+          "idx": 3,
+          "title": "NET REVENUE",
+          "accent": "#FB923C",
+          "numCol": "#FDBA74",
+          "pillBg": "#3B1A06",
+          "pillTxt": "#FDBA74"
+        },
+        {
+          "idx": 4,
+          "title": "AVG TICKET FARE",
+          "accent": "#A855F7",
+          "numCol": "#C4B5FD",
+          "pillBg": "#240B3B",
+          "pillTxt": "#D8B4FE"
+        }
+      ],
+      "transform": [
+        {
+          "type": "formula",
+          "as": "row",
+          "expr": "length(data('dataset')) > 0 ? data('dataset')[0] : {}"
+        },
+        {
+          "type": "formula",
+          "as": "mainVal",
+          "expr": "datum.idx == 0 ? (isValid(datum.row['Total Tickets']) ? format(toNumber(datum.row['Total Tickets']), ',.0f') : '—') : (datum.idx == 1 ? (isValid(datum.row['On-Time %']) ? format(toNumber(datum.row['On-Time %']), '.1%') : '—') : (datum.idx == 2 ? (isValid(datum.row['Disruption %']) ? format(toNumber(datum.row['Disruption %']), '.1%') : '—') : (datum.idx == 3 ? (isValid(datum.row['Net Revenue']) ? '£' + format(toNumber(datum.row['Net Revenue']), ',.0f') : '—') : (isValid(datum.row['Average Ticket Price']) ? '£' + format(toNumber(datum.row['Average Ticket Price']), ',.2f') : '—'))))"
+        },
+        {
+          "type": "formula",
+          "as": "pillVal",
+          "expr": "datum.idx == 0 ? (isValid(datum.row['Completed Tickets']) && isValid(datum.row['Total Tickets']) && toNumber(datum.row['Total Tickets']) > 0 ? format(toNumber(datum.row['Completed Tickets']) / toNumber(datum.row['Total Tickets']), '.1%') + ' Done' : 'Completed') : (datum.idx == 1 ? (isValid(datum.row['On-Time %']) ? format(toNumber(datum.row['On-Time %']) - 0.833, '+.1%') + ' vs 83.3%' : 'Target 83.3%') : (datum.idx == 2 ? (isValid(datum.row['Cancellation %']) ? format(toNumber(datum.row['Cancellation %']), '.1%') + ' Cancel' : 'Disrupted') : (datum.idx == 3 ? (isValid(datum.row['Net Revenue']) && isValid(datum.row['Recorded Ticket Sales']) && toNumber(datum.row['Recorded Ticket Sales']) > 0 ? format(toNumber(datum.row['Net Revenue']) / toNumber(datum.row['Recorded Ticket Sales']), '.1%') + ' Net' : 'Net Margin') : (isValid(datum.row['Total Tickets']) ? format(toNumber(datum.row['Total Tickets']), ',.0f') + ' Tkt' : 'Avg Fare'))))"
+        },
+        {
+          "type": "formula",
+          "as": "subVal",
+          "expr": "datum.idx == 0 ? (isValid(datum.row['On-Time Tickets']) ? format(toNumber(datum.row['On-Time Tickets']), ',.0f') + ' On-Time Journeys' : 'Total Volume') : (datum.idx == 1 ? (isValid(datum.row['On-Time Tickets']) ? format(toNumber(datum.row['On-Time Tickets']), ',.0f') + ' on-schedule' : 'UK Rail Benchmark: 83.3%') : (datum.idx == 2 ? (isValid(datum.row['Delayed Tickets']) && isValid(datum.row['Cancelled Tickets']) ? format(toNumber(datum.row['Delayed Tickets']), ',.0f') + ' Delayed · ' + format(toNumber(datum.row['Cancelled Tickets']), ',.0f') + ' Cancelled' : 'Delayed & Cancelled') : (datum.idx == 3 ? (isValid(datum.row['Recorded Ticket Sales']) && isValid(datum.row['Total Refund Amount']) ? 'Gross £' + format(toNumber(datum.row['Recorded Ticket Sales']), ',.0f') + ' · Ref £' + format(toNumber(datum.row['Total Refund Amount']), ',.0f') : 'After Refunds') : (isValid(datum.row['Recorded Ticket Sales']) ? 'Gross Sales £' + format(toNumber(datum.row['Recorded Ticket Sales']), ',.0f') : 'Per Ticket'))))"
+        }
+      ]
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "from": {
+        "data": "cards"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "datum.idx * (cardW + gap)"
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "cardW"
+          },
+          "height": {
+            "signal": "height"
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 0.5
+              },
+              "y": {
+                "value": 0.5
+              },
+              "width": {
+                "signal": "cardW - 1"
+              },
+              "height": {
+                "signal": "height - 1"
+              },
+              "cornerRadius": {
+                "value": 18
+              },
+              "fill": {
+                "value": "rgba(11, 17, 32, 0.42)"
+              },
+              "stroke": {
+                "value": "rgba(255, 255, 255, 0.16)"
+              },
+              "strokeWidth": {
+                "value": 1
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 18
+              },
+              "y": {
+                "value": 1
+              },
+              "width": {
+                "signal": "cardW - 36"
+              },
+              "height": {
+                "value": 3.5
+              },
+              "cornerRadius": {
+                "value": 2
+              },
+              "fill": {
+                "signal": "parent.accent"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 24
+              },
+              "text": {
+                "signal": "parent.title"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 12
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "value": "#CBD5E1"
+              }
+            }
+          }
+        },
+        {
+          "type": "rect",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(135, cardW - 122)"
+              },
+              "y": {
+                "value": 11
+              },
+              "width": {
+                "value": 108
+              },
+              "height": {
+                "value": 21
+              },
+              "cornerRadius": {
+                "value": 10.5
+              },
+              "fill": {
+                "signal": "parent.pillBg"
+              },
+              "stroke": {
+                "signal": "parent.accent"
+              },
+              "strokeWidth": {
+                "value": 0.9
+              },
+              "strokeOpacity": {
+                "value": 0.65
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "signal": "max(189, cardW - 68)"
+              },
+              "y": {
+                "value": 21.8
+              },
+              "align": {
+                "value": "center"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "parent.pillVal"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 10.5
+              },
+              "fontWeight": {
+                "value": 700
+              },
+              "fill": {
+                "signal": "parent.pillTxt"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "signal": "height * 0.57"
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "parent.mainVal"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "signal": "clamp(height * 0.34, 28, 38)"
+              },
+              "fontWeight": {
+                "value": 800
+              },
+              "fill": {
+                "signal": "parent.numCol"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "signal": "height - 12"
+              },
+              "text": {
+                "signal": "parent.subVal"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 11.5
+              },
+              "fontWeight": {
+                "value": 600
+              },
+              "fill": {
+                "value": "#94A3B8"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

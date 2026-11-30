@@ -1,0 +1,350 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "Dynamic Station Performance Custom Tooltip (Live Power BI Deneb Spec)",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": 2,
+  "data": [
+    {
+      "name": "dataset"
+    }
+  ],
+  "marks": [
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "signal": "height"
+          },
+          "cornerRadius": {
+            "value": 8
+          },
+          "fill": {
+            "value": "#FFFFFF"
+          },
+          "stroke": {
+            "value": "#334155"
+          },
+          "strokeWidth": {
+            "value": 1.2
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 0
+          },
+          "y": {
+            "value": 0
+          },
+          "width": {
+            "signal": "width"
+          },
+          "height": {
+            "value": 5
+          },
+          "cornerRadiusTopLeft": {
+            "value": 8
+          },
+          "cornerRadiusTopRight": {
+            "value": 8
+          },
+          "fill": {
+            "value": "#38BDF8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 24
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 && isValid(data('dataset')[0].StationName) ? data('dataset')[0].StationName : 'All Stations'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 15.5
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#F8FAFC"
+          }
+        }
+      }
+    },
+    {
+      "type": "rule",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "x2": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 34
+          },
+          "stroke": {
+            "value": "#1E293B"
+          },
+          "strokeWidth": {
+            "value": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 54
+          },
+          "text": {
+            "value": "Total Tickets"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.2
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 54
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 ? format(toNumber(data('dataset')[0]['Total Tickets']), ',.0f') : '—'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.8
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#F8FAFC"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 76
+          },
+          "text": {
+            "value": "On-Time Rate"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.2
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 76
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 ? format(toNumber(data('dataset')[0]['On-Time %']), '.1%') : '—'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.8
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "signal": "length(data('dataset')) > 0 && toNumber(data('dataset')[0]['On-Time %']) >= 0.833 ? '#34D399' : '#FB7185'"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 98
+          },
+          "text": {
+            "value": "Avg Delay (Delayed)"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.2
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 98
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 ? format(toNumber(data('dataset')[0]['Avg Delay (Delayed Only)']), '.1f') + ' min' : '—'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.8
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#FACC15"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "value": 14
+          },
+          "y": {
+            "value": 120
+          },
+          "text": {
+            "value": "Net / Gross Sales"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.2
+          },
+          "fill": {
+            "value": "#94A3B8"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "width - 14"
+          },
+          "y": {
+            "value": 120
+          },
+          "align": {
+            "value": "right"
+          },
+          "text": {
+            "signal": "length(data('dataset')) > 0 ? '£' + format(toNumber(data('dataset')[0]['Net Revenue']), ',.0f') + ' / £' + format(toNumber(data('dataset')[0]['Recorded Ticket Sales']), ',.0f') : '—'"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.8
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#38BDF8"
+          }
+        }
+      }
+    }
+  ]
+}

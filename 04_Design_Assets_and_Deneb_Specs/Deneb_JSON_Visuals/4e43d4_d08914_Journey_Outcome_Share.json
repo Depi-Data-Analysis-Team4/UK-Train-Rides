@@ -1,0 +1,155 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Network Journey Outcome Signal Breakdown (Live Power BI Deneb Spec)",
+  "width": "container",
+  "height": "container",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 10,
+    "left": 8,
+    "bottom": 8,
+    "right": 12
+  },
+  "config": {
+    "font": "Segoe UI",
+    "background": "transparent",
+    "view": {
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#CBD5E1",
+      "titleColor": "#CBD5E1",
+      "labelFontSize": 13.8,
+      "titleFontSize": 14.4,
+      "titleFontWeight": 600,
+      "gridColor": "#1E293B",
+      "domainColor": "#1E293B",
+      "tickColor": "#1E293B",
+      "grid": false
+    },
+    "legend": {
+      "labelColor": "#CBD5E1",
+      "titleColor": "#F8FAFC",
+      "labelFontSize": 13.2,
+      "titleFontSize": 13.8
+    }
+  },
+  "data": {
+    "name": "dataset"
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "Total Tickets",
+          "as": "grandTotal"
+        }
+      ]
+    },
+    {
+      "calculate": "datum.grandTotal > 0 ? datum['Total Tickets'] / datum.grandTotal : 0",
+      "as": "Share"
+    }
+  ],
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 6,
+        "height": {
+          "band": 0.58
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "JourneyStatus",
+          "type": "nominal",
+          "sort": "-x",
+          "axis": {
+            "title": null,
+            "labelFontWeight": 700,
+            "labelColor": "#F8FAFC"
+          }
+        },
+        "x": {
+          "field": "Share",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "title": "Share of All Journeys",
+            "format": ".0%"
+          }
+        },
+        "color": {
+          "field": "JourneyStatus",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "On Time",
+              "Delayed",
+              "Cancelled"
+            ],
+            "range": [
+              "#34D399",
+              "#FB923C",
+              "#FB7185"
+            ]
+          },
+          "legend": null
+        },
+        "tooltip": [
+          {
+            "field": "JourneyStatus",
+            "title": "Journey Status"
+          },
+          {
+            "field": "Total Tickets",
+            "title": "Total Tickets",
+            "format": ",.0f"
+          },
+          {
+            "field": "Share",
+            "title": "Share",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontWeight": 700,
+        "fontSize": 13.8,
+        "color": "#F8FAFC"
+      },
+      "encoding": {
+        "y": {
+          "field": "JourneyStatus",
+          "type": "nominal",
+          "sort": "-x"
+        },
+        "x": {
+          "field": "Share",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "Share",
+          "type": "quantitative",
+          "format": ".1%"
+        }
+      }
+    }
+  ],
+  "background": "transparent"
+}

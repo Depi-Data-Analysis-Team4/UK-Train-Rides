@@ -1,0 +1,426 @@
+{
+  "$schema": "https://vega.github.io/schema/vega/v5.json",
+  "description": "First Class vs Standard Class Fare-Gap Track Bridge with Exact Premium Callouts (Live Power BI Deneb Spec)",
+  "background": "transparent",
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "padding": {
+    "top": 6,
+    "left": 6,
+    "bottom": 18,
+    "right": 14
+  },
+  "signals": [
+    {
+      "name": "leftMargin",
+      "update": "clamp(width * 0.30, 152, 178)"
+    },
+    {
+      "name": "rightMargin",
+      "update": "46"
+    }
+  ],
+  "data": [
+    {
+      "name": "dataset"
+    },
+    {
+      "name": "fares",
+      "source": "dataset",
+      "transform": [
+        {
+          "type": "filter",
+          "expr": "isValid(datum.StationName) && isValid(datum.TicketClass) && isValid(datum['Average Ticket Price'])"
+        },
+        {
+          "type": "pivot",
+          "field": "TicketClass",
+          "value": "Average Ticket Price",
+          "groupby": [
+            "StationName"
+          ]
+        },
+        {
+          "type": "formula",
+          "as": "std",
+          "expr": "isValid(datum['Standard']) ? toNumber(datum['Standard']) : 0"
+        },
+        {
+          "type": "formula",
+          "as": "fst",
+          "expr": "isValid(datum['First Class']) ? toNumber(datum['First Class']) : 0"
+        },
+        {
+          "type": "filter",
+          "expr": "datum.std > 0 && datum.fst > 0"
+        },
+        {
+          "type": "formula",
+          "as": "gap",
+          "expr": "datum.fst - datum.std"
+        },
+        {
+          "type": "collect",
+          "sort": {
+            "field": "fst",
+            "order": "descending"
+          }
+        },
+        {
+          "type": "window",
+          "ops": [
+            "row_number"
+          ],
+          "as": [
+            "rank"
+          ]
+        },
+        {
+          "type": "filter",
+          "expr": "datum.rank <= 6"
+        }
+      ]
+    },
+    {
+      "name": "leg",
+      "values": [
+        {
+          "lbl": "Standard Avg Fare",
+          "c": "#38BDF8",
+          "x": 0
+        },
+        {
+          "lbl": "First Class Avg Price",
+          "c": "#FB923C",
+          "x": 135
+        }
+      ]
+    }
+  ],
+  "scales": [
+    {
+      "name": "y",
+      "type": "band",
+      "domain": {
+        "data": "fares",
+        "field": "StationName",
+        "sort": {
+          "field": "rank",
+          "order": "ascending"
+        }
+      },
+      "range": [
+        30,
+        {
+          "signal": "height - 16"
+        }
+      ],
+      "paddingInner": 0.3,
+      "paddingOuter": 0.1
+    },
+    {
+      "name": "x",
+      "type": "linear",
+      "domain": [
+        0,
+        {
+          "signal": "max(50, (extent(pluck(data('fares'), 'fst'))[1] || 70) * 1.12)"
+        }
+      ],
+      "range": [
+        {
+          "signal": "leftMargin"
+        },
+        {
+          "signal": "width - rightMargin"
+        }
+      ],
+      "nice": true
+    }
+  ],
+  "axes": [
+    {
+      "orient": "bottom",
+      "scale": "x",
+      "offset": 4,
+      "tickCount": 5,
+      "grid": false,
+      "gridColor": "#1E293B",
+      "labelColor": "#94A3B8",
+      "domainColor": "#1E293B",
+      "labelExpr": "'£' + datum.label",
+      "tickColor": "#1E293B"
+    }
+  ],
+  "marks": [
+    {
+      "type": "group",
+      "from": {
+        "data": "leg"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "6 + datum.x"
+          },
+          "y": {
+            "value": 4
+          }
+        }
+      },
+      "marks": [
+        {
+          "type": "symbol",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 6
+              },
+              "y": {
+                "value": 8
+              },
+              "size": {
+                "value": 75
+              },
+              "fill": {
+                "signal": "parent.c"
+              }
+            }
+          }
+        },
+        {
+          "type": "text",
+          "encode": {
+            "update": {
+              "x": {
+                "value": 16
+              },
+              "y": {
+                "value": 8.5
+              },
+              "baseline": {
+                "value": "middle"
+              },
+              "text": {
+                "signal": "parent.lbl"
+              },
+              "font": {
+                "value": "Segoe UI"
+              },
+              "fontSize": {
+                "value": 12.6
+              },
+              "fontWeight": {
+                "value": 600
+              },
+              "fill": {
+                "value": "#CBD5E1"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "fares"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "value": 6
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "field": "StationName"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 13.8
+          },
+          "fontWeight": {
+            "value": 600
+          },
+          "fill": {
+            "value": "#F8FAFC"
+          }
+        }
+      }
+    },
+    {
+      "type": "rect",
+      "from": {
+        "data": "fares"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "std"
+          },
+          "x2": {
+            "scale": "x",
+            "field": "fst"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2 - 2.5"
+          },
+          "height": {
+            "value": 5
+          },
+          "fill": {
+            "value": "#334155"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "fares"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "(scale('x', datum.std) + scale('x', datum.fst)) / 2"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2 - 11"
+          },
+          "align": {
+            "value": "center"
+          },
+          "text": {
+            "signal": "'+£' + format(datum.gap, '.0f')"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12.0
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#CBD5E1"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "fares"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "std"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2"
+          },
+          "size": {
+            "value": 180
+          },
+          "fill": {
+            "value": "#38BDF8"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "tooltip": {
+            "signal": "{'Station': datum.StationName, 'Standard Avg Fare': '£' + format(datum.std, '.2f'), 'First Class Avg Price': '£' + format(datum.fst, '.2f'), 'Premium Gap': '+£' + format(datum.gap, '.2f')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "symbol",
+      "from": {
+        "data": "fares"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "scale": "x",
+            "field": "fst"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2"
+          },
+          "size": {
+            "value": 200
+          },
+          "fill": {
+            "value": "#FB923C"
+          },
+          "stroke": {
+            "value": "#FFFFFF"
+          },
+          "strokeWidth": {
+            "value": 2
+          },
+          "tooltip": {
+            "signal": "{'Station': datum.StationName, 'First Class Avg Price': '£' + format(datum.fst, '.2f'), 'Standard Avg Fare': '£' + format(datum.std, '.2f'), 'Premium Gap': '+£' + format(datum.gap, '.2f')}"
+          }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "from": {
+        "data": "fares"
+      },
+      "encode": {
+        "update": {
+          "x": {
+            "signal": "scale('x', datum.fst) + 11"
+          },
+          "y": {
+            "signal": "scale('y', datum.StationName) + bandwidth('y') / 2"
+          },
+          "align": {
+            "value": "left"
+          },
+          "baseline": {
+            "value": "middle"
+          },
+          "text": {
+            "signal": "'£' + format(datum.fst, '.0f')"
+          },
+          "font": {
+            "value": "Segoe UI"
+          },
+          "fontSize": {
+            "value": 12.6
+          },
+          "fontWeight": {
+            "value": 700
+          },
+          "fill": {
+            "value": "#FB923C"
+          }
+        }
+      }
+    }
+  ]
+}
