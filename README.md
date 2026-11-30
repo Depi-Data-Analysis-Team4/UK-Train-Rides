@@ -40,8 +40,27 @@
 
 ---
 
+## Course Supervisor & Team 4
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Supervised_By-Eng._Mohamed_Ahmed_Saad_%E2%80%94_DEPI_Data_Analytics_Track_Instructor-38BDF8?style=for-the-badge" alt="Supervised By Eng. Mohamed Ahmed Saad — DEPI Data Analytics Track Instructor"/>
+</p>
+
+> **Supervised By:** **Eng. Mohamed Ahmed Saad** — DEPI Data Analytics Track Instructor
+
+| # | Member | Role | Core Ownership & Deliverables |
+| :-: | :--- | :--- | :--- |
+| **1** | **Hessin Taha** | **Team Leader** | Power BI Architecture (Pages 1–6 & Station Deep-Dive), Midnight Liquid Glass UI/Theme, 49 Vector-SVG Deneb Visuals, 1:1 Interactive Web/Mobile App & SQL Server Co-Lead |
+| **2** | **Ganna Amir** | **Semantic Layer & Documentation Lead** | 17 Governed DAX Measures & Official DEPI Documentation |
+| **3** | **Yassin Athula** | **Data Engineering Lead** | SQL Server Star Schema Engineering (`DepiTrainUKTeam4`) & Relational Modeling |
+| **4** | **Salma Sameh** | **Data Quality & ETL Specialist** | Data Cleaning, Quality Profiling & Delay Reason Standardization |
+| **5** | **Ziad Emam** | **Data Analyst** | Analytical Support & Exploratory Insights |
+
+---
+
 ## Table of Contents
 
+- [Course Supervisor & Team 4](#course-supervisor--team-4)
 - [Executive Summary](#executive-summary)
 - [Core Metrics & KPI Scorecard](#core-metrics--kpi-scorecard)
 - [Key Forensic Discoveries](#key-forensic-discoveries)
@@ -52,8 +71,6 @@
 - [Project Planning & Governance](#project-planning--governance)
 - [Repository Structure & Quick Start](#repository-structure--quick-start)
 - [DEPI Official Submission Links](#depi-official-submission-links)
-
-<!-- TEAM_ROLES_SECTION_TO_BE_ADDED_LATER -->
 
 ---
 
