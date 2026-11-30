@@ -40,27 +40,28 @@
 
 ---
 
-## Course Supervisor & Team 4
+## Supervised By & Team 4
 
 <p align="left">
   <img src="https://img.shields.io/badge/Supervised_By-Eng._Mohamed_Ahmed_Saad_%E2%80%94_DEPI_Data_Analytics_Track_Instructor-38BDF8?style=for-the-badge" alt="Supervised By Eng. Mohamed Ahmed Saad — DEPI Data Analytics Track Instructor"/>
 </p>
 
-> **Supervised By:** **Eng. Mohamed Ahmed Saad** — DEPI Data Analytics Track Instructor
+> **Supervised By (Course Instructor):** **Eng. Mohamed Ahmed Saad** — DEPI Data Analytics Track Instructor  
+> **Program:** Digital Egypt Pioneers Initiative (DEPI) · Data Analytics Track · Team 4 · **Submission Deadline:** Tuesday, 15 December 2026
 
-| # | Member | Role | Core Ownership & Deliverables |
+| # | Team Member | Role | Assigned Pages & Core Ownership |
 | :-: | :--- | :--- | :--- |
-| **1** | **Hessin Taha** | **Team Leader** | Power BI Architecture (Pages 1–6 & Station Deep-Dive), Midnight Liquid Glass UI/Theme, 49 Vector-SVG Deneb Visuals, 1:1 Interactive Web/Mobile App & SQL Server Co-Lead |
-| **2** | **Ganna Amir** | **Semantic Layer & Documentation Lead** | 17 Governed DAX Measures & Official DEPI Documentation |
-| **3** | **Yassin Athula** | **Data Engineering Lead** | SQL Server Star Schema Engineering (`DepiTrainUKTeam4`) & Relational Modeling |
-| **4** | **Salma Sameh** | **Data Quality & ETL Specialist** | Data Cleaning, Quality Profiling & Delay Reason Standardization |
-| **5** | **Ziad Emam** | **Data Analyst** | Analytical Support & Exploratory Insights |
+| **1** | **Hessin Taha** | **Team Leader** | Pages 1 & 2 (`Executive Overview` & `Route & Hub Intelligence`), `Landing Page`, `Station Deep-Dive`, Midnight Liquid Glass UI/Theme, 49 Vector-SVG Deneb Visuals, 1:1 Interactive Web/Mobile App & SQL Server Co-Lead |
+| **2** | **Salma Sameh** | **Data Quality & ETL Specialist** | Page 3 (`Operational Delays & Causes`), Data Cleaning, Quality Profiling & Delay Reason Standardization |
+| **3** | **Ganna Amir** | **Semantic Layer & Documentation Lead** | Page 4 (`Commercial Revenue & Pricing`), 17 Governed DAX Measures & Official DEPI Documentation |
+| **4** | **Yassin Athula** | **Data Engineering Lead** | Page 5 (`Corridors & Journey Duration`), SQL Server Star Schema Engineering (`DepiTrainUKTeam4`) & Relational Modeling |
+| **5** | **Ziad Emam** | **Data Analyst** | Page 6 (`Refund Forensics & Network Rhythm`) |
 
 ---
 
 ## Table of Contents
 
-- [Course Supervisor & Team 4](#course-supervisor--team-4)
+- [Supervised By & Team 4](#supervised-by--team-4)
 - [Executive Summary](#executive-summary)
 - [Core Metrics & KPI Scorecard](#core-metrics--kpi-scorecard)
 - [Key Forensic Discoveries](#key-forensic-discoveries)
@@ -267,7 +268,7 @@ Designed with the **Midnight Liquid Glass** dark-mode system (`#050B16`–`#0913
 
 ## Complete 6-Page Dashboard Breakdown
 
-### Page 1 — Executive Overview
+### Page 1 — Executive Overview (Owner: Hessin Taha)
 
 **Global Executive KPIs:** `Total Tickets: 31,653` &nbsp;|&nbsp; `On-Time Rate: 92.3%` &nbsp;|&nbsp; `Disruption Rate: 13.2%` &nbsp;|&nbsp; `Net Revenue: £703,219` &nbsp;|&nbsp; `Average Fare: £23.44`
 
@@ -285,7 +286,7 @@ Designed with the **Midnight Liquid Glass** dark-mode system (`#050B16`–`#0913
 
 ---
 
-### Page 2 — Route & Hub Intelligence
+### Page 2 — Route & Hub Intelligence (Owner: Hessin Taha)
 
 **Custom Hub KPIs:** `Active Hubs: 31` &nbsp;|&nbsp; `Busiest Arrival: 7,742 (Birmingham New Street)` &nbsp;|&nbsp; `Top Revenue: £185,403 (York / Kings Cross)` &nbsp;|&nbsp; `Lowest On-Time: 27.1% (London Euston)`
 
@@ -303,7 +304,7 @@ Designed with the **Midnight Liquid Glass** dark-mode system (`#050B16`–`#0913
 
 ---
 
-### Page 3 — Operational Delays & Causes
+### Page 3 — Operational Delays & Causes (Owner: Salma Sameh)
 
 **Custom Delay KPIs:** `Avg Delay: 42.2 min` &nbsp;|&nbsp; `Total Delay Min: 96,753` &nbsp;|&nbsp; `Severe >30m: 58.3%` &nbsp;|&nbsp; `Cancellation Rate: 5.9%`
 
@@ -321,7 +322,7 @@ Designed with the **Midnight Liquid Glass** dark-mode system (`#050B16`–`#0913
 
 ---
 
-### Page 4 — Commercial Revenue & Pricing
+### Page 4 — Commercial Revenue & Pricing (Owner: Ganna Amir)
 
 **Custom Commercial KPIs:** `Gross Sales: £741,921` &nbsp;|&nbsp; `Net Revenue: £703,219` &nbsp;|&nbsp; `First Class Yield: 20.1%` &nbsp;|&nbsp; `Avg Fare: £23.44`
 
@@ -339,7 +340,7 @@ Designed with the **Midnight Liquid Glass** dark-mode system (`#050B16`–`#0913
 
 ---
 
-### Page 5 — Corridors & Journey Duration
+### Page 5 — Corridors & Journey Duration (Owner: Yassin Athula)
 
 **Custom Corridor KPIs:** `Unique Corridors: 64` &nbsp;|&nbsp; `Avg Scheduled Length: 71.2 min` &nbsp;|&nbsp; `Long-Haul Delay Rate: 17.4%` &nbsp;|&nbsp; `Highest Risk Corridor: 80.1% (Liverpool → Euston)`
 
@@ -357,7 +358,7 @@ Designed with the **Midnight Liquid Glass** dark-mode system (`#050B16`–`#0913
 
 ---
 
-### Page 6 — Refund Forensics & Network Rhythm
+### Page 6 — Refund Forensics & Network Rhythm (Owner: Ziad Emam)
 
 **Custom Forensic KPIs:** `Total Refund Loss: £38,702` &nbsp;|&nbsp; `Avg Refund/Claim: £34.62` &nbsp;|&nbsp; `Controllable Loss: 69.0%` &nbsp;|&nbsp; `Station Debit Leak: 74.2%`
 
@@ -375,7 +376,7 @@ Designed with the **Midnight Liquid Glass** dark-mode system (`#050B16`–`#0913
 
 ---
 
-### Drill-Through — Station Deep-Dive
+### Drill-Through — Station Deep-Dive (Owner: Hessin Taha)
 
 One-click contextual station audit available for every one of the **31 UK rail hubs**, combining **Station Class Ridership Track**, **Station Delay Stopwatch Dial**, **Station Ticket Mix Passes**, and **Station Gross-to-Net Bridge**.
 
