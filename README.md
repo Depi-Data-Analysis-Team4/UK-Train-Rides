@@ -11,13 +11,13 @@
 <a href="https://depi-data-analysis-team4.github.io/UK-Train-Rides/">
   <img src="https://img.shields.io/badge/Launch_Live_Web_Dashboard-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=050B16" alt="Launch Live Web Dashboard"/>
 </a>
-<a href="./Documentation/UK_Train_Analytics_Documentation.pdf">
+<a href="./05_Documentation/UK_Train_Analytics_Documentation.pdf">
   <img src="https://img.shields.io/badge/Official_Documentation_(PDF)-34D399?style=for-the-badge&logo=adobeacrobatreader&logoColor=050B16" alt="Official Documentation (PDF)"/>
 </a>
-<a href="./Presentation/UK_Train_Analytics_Presentation.pdf">
+<a href="./06_Presentation/UK_Train_Analytics_Presentation.pdf">
   <img src="https://img.shields.io/badge/Executive_Presentation_(PDF)-FF7A1A?style=for-the-badge&logo=googleslides&logoColor=050B16" alt="Executive Presentation (PDF)"/>
 </a>
-<a href="./PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix">
+<a href="./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix">
   <img src="https://img.shields.io/badge/Power_BI_Dashboard_(.pbix)-F2C811?style=for-the-badge&logo=powerbi&logoColor=050B16" alt="Power BI Dashboard (.pbix)"/>
 </a>
 
@@ -204,14 +204,14 @@ erDiagram
 
 - **Sentinel `Dim_Time` Row (`TimeKey = -1 [Not Applicable]`):** `Dim_Time` stores **86,401** rows (`86,400` daily seconds + sentinel row `-1`) so the **1,880** cancelled journeys with `NULL` actual arrival times preserve referential integrity across all 11 foreign keys without dropping fact records.
 - **Role-Playing Dimension Routing:** Active relationships bind `ArrivalStationKey`, `JourneyDateKey`, and `ActualArrivalTimeKey`, while outbound departure volume and purchase timing route dynamically through `DAX CALCULATE(..., USERELATIONSHIP(...))`.
-- **SQL-to-DAX Reconciliation:** Every measure is verified against [`./SQL_Database/UK_Railway_Star_Schema.sql`](./SQL_Database/UK_Railway_Star_Schema.sql) with **£0.00 variance** (`£741,921 − £38,702 = £703,219`).
+- **SQL-to-DAX Reconciliation:** Every measure is verified against [`./02_SQL_Database/UK_Railway_Star_Schema.sql`](./02_SQL_Database/UK_Railway_Star_Schema.sql) with **£0.00 variance** (`£741,921 − £38,702 = £703,219`).
 
 <details>
 <summary><strong>View All 17 Governed DAX Measures (Volume, Disruption &amp; Commercial Domains)</strong></summary>
 
 <br/>
 
-Full semantic documentation is archived in [`./DAX_Measures/UK_Railway_DAX_Measures_Reference.docx`](./DAX_Measures/UK_Railway_DAX_Measures_Reference.docx).
+Full semantic documentation is archived in [`./03_DAX_Measures/UK_Railway_DAX_Measures_Reference.docx`](./03_DAX_Measures/UK_Railway_DAX_Measures_Reference.docx).
 
 | # | Domain | DAX Measure | Core Logic / Formula Pattern | Verified Value |
 | :-: | :--- | :--- | :--- | :---: |
@@ -244,7 +244,7 @@ Designed with the **Midnight Liquid Glass** dark-mode system (`#050B16`–`#0913
 - **6 Zero-Duplication Analytical Pages:** Streamlined from an early 8-page draft into **6 focused analytical workspaces** plus a dedicated **Landing Page** (`6` centered quick-jump buttons), **Station Deep-Dive** drill-through, and **2 custom Hover Tooltips**.
 - **Tailored Numeric KPI Ribbons:** Replaced repetitive header cards on Pages 2–6 with page-specific **4-card Midnight Liquid Glass pure-numeric KPI ribbons** dynamically filtered by all **5 global slicers** (`Station`, `Class`, `Ticket`, `Time`, `Month` + `Reset Filters`), while Page 1 retains the **5 Global Executive KPIs**.
 - **49/49 Crisp Vector-SVG Visuals:** Upgraded every Deneb (Vega / Vega-Lite) visual and KPI ribbon from bitmap Canvas rendering to **Vector SVG** (`vega.View.toSVG()`), guaranteeing zero typography blur at any zoom level, projector resolution, or DPI scale.
-- **Symmetric `3 + 3` Dual-Row Navigation:** Consistent dual-row top navigation shared identically between **Power BI Desktop** (`./PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix`) and the **1:1 Responsive Web App** (`./index.html`).
+- **Symmetric `3 + 3` Dual-Row Navigation:** Consistent dual-row top navigation shared identically between **Power BI Desktop** (`./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix`) and the **1:1 Responsive Web App** (`./index.html`).
 
 <details>
 <summary><strong>View Complete 36-Chart Inventory &amp; All 49 Vector-SVG Visuals Across the Suite</strong></summary>
@@ -416,7 +416,7 @@ Structured execution across an **8-week delivery roadmap** and **Mendelow Power 
 UK-Train-Rides/
 ├── index.html                                   # Live 1:1 Interactive Web App (GitHub Pages root)
 ├── README.md                                    # Project Overview, Architecture, Metrics & Navigation
-├── Dataset/
+├── 01_Dataset/
 │   ├── Fact_Transactions.csv                    # 31,653 UK Rail Journeys Fact Table
 │   ├── Dim_Date.csv                             # 183 Calendar Days (Dec 2023 – May 2024)
 │   ├── Dim_JourneyStatus.csv                    # 17 Journey Statuses & Standardized Delay Reasons
@@ -424,18 +424,18 @@ UK-Train-Rides/
 │   ├── Dim_Station.csv                          # 31 Normalized UK Railway Hubs
 │   ├── Dim_Ticket.csv                           # 24 Ticket Type × Class × Railcard Combinations
 │   └── Dim_Time.csv                             # 86,401 Time Seconds (includes sentinel TimeKey = -1)
-├── SQL_Database/
+├── 02_SQL_Database/
 │   └── UK_Railway_Star_Schema.sql               # DepiTrainUKTeam4 Integrity & KPI Reconciliation SQL
-├── DAX_Measures/
+├── 03_DAX_Measures/
 │   └── UK_Railway_DAX_Measures_Reference.docx   # Governed DAX Measure Logic & Field Mapping Guide
-├── PowerBI_Dashboard/
+├── 04_PowerBI_Dashboard/
 │   ├── UK_Rail_Executive_Intelligence.pbix      # 6-Page Power BI Desktop Suite (49/49 SVG Visuals)
 │   ├── UK_Train_LiquidGlass_Theme.json          # Midnight Liquid Glass Theme Palette & Typography
 │   └── PowerBI_Presentation_Boost.bat           # Optional Windows GPU + High-Priority Presenter Boost
-├── Documentation/
+├── 05_Documentation/
 │   ├── UK_Train_Analytics_Documentation.pdf     # Official DEPI Stakeholder & Technical Docs (PDF)
 │   └── UK_Train_Analytics_Documentation.html    # Interactive Midnight Liquid Glass Docs (HTML)
-├── Presentation/
+├── 06_Presentation/
 │   ├── UK_Train_Analytics_Presentation.pdf      # Executive Presentation Deck (PDF)
 │   └── UK_Train_Analytics_Presentation.html     # Interactive Presentation Deck (HTML)
 └── assets/
@@ -447,10 +447,10 @@ UK-Train-Rides/
 1. **Instant Zero-Install Web App Preview:**
    - Visit the live hosted app at **`https://depi-data-analysis-team4.github.io/UK-Train-Rides/`**, or clone the repository and open [`./index.html`](./index.html) directly in any modern browser (Chrome, Edge, Firefox) for full offline interactivity.
 2. **Power BI Desktop Suite:**
-   - Open [`./PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix`](./PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix) in **Power BI Desktop**.
-   - *(Optional on Windows)* Run [`./PowerBI_Dashboard/PowerBI_Presentation_Boost.bat`](./PowerBI_Dashboard/PowerBI_Presentation_Boost.bat) after opening Power BI to assign High-Performance GPU & CPU priority for smooth live presentation transitions.
+   - Open [`./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix`](./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix) in **Power BI Desktop**.
+   - *(Optional on Windows)* Run [`./04_PowerBI_Dashboard/PowerBI_Presentation_Boost.bat`](./04_PowerBI_Dashboard/PowerBI_Presentation_Boost.bat) after opening Power BI to assign High-Performance GPU & CPU priority for smooth live presentation transitions.
 3. **SQL Server Star Schema Verification:**
-   - Load the 7 CSVs from [`./Dataset/`](./Dataset/) into SQL Server database `DepiTrainUKTeam4` and execute [`./SQL_Database/UK_Railway_Star_Schema.sql`](./SQL_Database/UK_Railway_Star_Schema.sql) to validate row counts, all 11 foreign keys, and exact KPI parity against Power BI.
+   - Load the 7 CSVs from [`./01_Dataset/`](./01_Dataset/) into SQL Server database `DepiTrainUKTeam4` and execute [`./02_SQL_Database/UK_Railway_Star_Schema.sql`](./02_SQL_Database/UK_Railway_Star_Schema.sql) to validate row counts, all 11 foreign keys, and exact KPI parity against Power BI.
 
 ---
 
@@ -460,8 +460,8 @@ UK-Train-Rides/
 | :--- | :--- | :---: |
 | **Live Interactive Web Dashboard** | [`https://depi-data-analysis-team4.github.io/UK-Train-Rides/`](https://depi-data-analysis-team4.github.io/UK-Train-Rides/) | `GitHub Pages (HTML5 + SVG)` |
 | **GitHub Repository** | [`https://github.com/Depi-Data-Analysis-Team4/UK-Train-Rides`](https://github.com/Depi-Data-Analysis-Team4/UK-Train-Rides) | `Git Repo (main)` |
-| **Official Documentation** | [`./Documentation/UK_Train_Analytics_Documentation.pdf`](./Documentation/UK_Train_Analytics_Documentation.pdf) · [`HTML`](./Documentation/UK_Train_Analytics_Documentation.html) | `PDF` · `HTML` |
-| **Executive Presentation** | [`./Presentation/UK_Train_Analytics_Presentation.pdf`](./Presentation/UK_Train_Analytics_Presentation.pdf) · [`HTML`](./Presentation/UK_Train_Analytics_Presentation.html) | `PDF` · `HTML` |
-| **Power BI Desktop Report** | [`./PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix`](./PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix) | `PBIX (PBIR + Deneb SVG)` |
-| **SQL Reconciliation Script** | [`./SQL_Database/UK_Railway_Star_Schema.sql`](./SQL_Database/UK_Railway_Star_Schema.sql) | `T-SQL` |
-| **DAX Reference Manual** | [`./DAX_Measures/UK_Railway_DAX_Measures_Reference.docx`](./DAX_Measures/UK_Railway_DAX_Measures_Reference.docx) | `DOCX` |
+| **Official Documentation** | [`./05_Documentation/UK_Train_Analytics_Documentation.pdf`](./05_Documentation/UK_Train_Analytics_Documentation.pdf) · [`HTML`](./05_Documentation/UK_Train_Analytics_Documentation.html) | `PDF` · `HTML` |
+| **Executive Presentation** | [`./06_Presentation/UK_Train_Analytics_Presentation.pdf`](./06_Presentation/UK_Train_Analytics_Presentation.pdf) · [`HTML`](./06_Presentation/UK_Train_Analytics_Presentation.html) | `PDF` · `HTML` |
+| **Power BI Desktop Report** | [`./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix`](./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix) | `PBIX (PBIR + Deneb SVG)` |
+| **SQL Reconciliation Script** | [`./02_SQL_Database/UK_Railway_Star_Schema.sql`](./02_SQL_Database/UK_Railway_Star_Schema.sql) | `T-SQL` |
+| **DAX Reference Manual** | [`./03_DAX_Measures/UK_Railway_DAX_Measures_Reference.docx`](./03_DAX_Measures/UK_Railway_DAX_Measures_Reference.docx) | `DOCX` |
