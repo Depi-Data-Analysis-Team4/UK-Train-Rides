@@ -49,13 +49,13 @@
 > **Supervised By (Course Instructor):** **Eng. Mohamed Ahmed Saad** — DEPI Data Analytics Track Instructor  
 > **Program:** Digital Egypt Pioneers Initiative (DEPI) · Data Analytics Track · Team 4 · **Submission Deadline:** Tuesday, 15 December 2026
 
-| # | Team Member | Role | Assigned Pages & Core Ownership |
-| :-: | :--- | :--- | :--- |
-| **1** | **Hessin Taha** | **Team Leader** | Pages 1 & 2 (`Executive Overview` & `Route & Hub Intelligence`), `Landing Page`, `Station Deep-Dive`, Midnight Liquid Glass UI/Theme, 49 Vector-SVG Deneb Visuals, 1:1 Interactive Web/Mobile App & SQL Server Co-Lead |
-| **2** | **Salma Sameh** | **Data Quality & ETL Specialist** | Page 3 (`Operational Delays & Causes`), Data Cleaning, Quality Profiling & Delay Reason Standardization |
-| **3** | **Ganna Amir** | **Semantic Layer & Documentation Lead** | Page 4 (`Commercial Revenue & Pricing`), 17 Governed DAX Measures & Official DEPI Documentation |
-| **4** | **Yassin Athula** | **Data Engineering Lead** | Page 5 (`Corridors & Journey Duration`), SQL Server Star Schema Engineering (`DepiTrainUKTeam4`) & Relational Modeling |
-| **5** | **Ziad Emam** | **Data Analyst** | Page 6 (`Refund Forensics & Network Rhythm`) |
+| # | Team Member | GitHub | Role | Assigned Pages & Core Ownership |
+| :-: | :--- | :--- | :--- | :--- |
+| **1** | **Hessin Taha** | [@hessin223](https://github.com/hessin223) | **Team Leader** | Pages 1 & 2 (`Executive Overview` & `Route & Hub Intelligence`), `Landing Page`, `Station Deep-Dive`, Midnight Liquid Glass UI/Theme, 49 Vector-SVG Deneb Visuals, 1:1 Interactive Web/Mobile App & SQL Server Co-Lead |
+| **2** | **Salma Sameh** | [@salmasameh-15](https://github.com/salmasameh-15) | **Data Quality & ETL Specialist** | Page 3 (`Operational Delays & Causes`), Data Cleaning, Quality Profiling & Delay Reason Standardization |
+| **3** | **Ganna Amir** | [@gannaamir195-web](https://github.com/gannaamir195-web) | **Semantic Layer & Documentation Lead** | Page 4 (`Commercial Revenue & Pricing`), 17 Governed DAX Measures & Official DEPI Documentation |
+| **4** | **Yassin Athula** | [@ccyberzoid](https://github.com/ccyberzoid) | **Data Engineering Lead** | Page 5 (`Corridors & Journey Duration`), SQL Server Star Schema Engineering (`DepiTrainUKTeam4`) & Relational Modeling |
+| **5** | **Ziad Emam** | [@ZiadEmam126](https://github.com/ZiadEmam126) | **Data Analyst** | Page 6 (`Refund Forensics & Network Rhythm`) |
 
 ---
 
