@@ -430,8 +430,7 @@ UK-Train-Rides/
 │   └── UK_Railway_DAX_Measures_Reference.docx   # Governed DAX Measure Logic & Field Mapping Guide
 ├── 04_PowerBI_Dashboard/
 │   ├── UK_Rail_Executive_Intelligence.pbix      # 6-Page Power BI Desktop Suite (49/49 SVG Visuals)
-│   ├── UK_Train_LiquidGlass_Theme.json          # Midnight Liquid Glass Theme Palette & Typography
-│   └── PowerBI_Presentation_Boost.bat           # Optional Windows GPU + High-Priority Presenter Boost
+│   └── UK_Train_LiquidGlass_Theme.json          # Midnight Liquid Glass Theme Palette & Typography
 ├── 05_Documentation/
 │   ├── UK_Train_Analytics_Documentation.pdf     # Official DEPI Stakeholder & Technical Docs (PDF)
 │   └── UK_Train_Analytics_Documentation.html    # Interactive Midnight Liquid Glass Docs (HTML)
@@ -448,7 +447,6 @@ UK-Train-Rides/
    - Visit the live hosted app at **`https://depi-data-analysis-team4.github.io/UK-Train-Rides/`**, or clone the repository and open [`./index.html`](./index.html) directly in any modern browser (Chrome, Edge, Firefox) for full offline interactivity.
 2. **Power BI Desktop Suite:**
    - Open [`./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix`](./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix) in **Power BI Desktop**.
-   - *(Optional on Windows)* Run [`./04_PowerBI_Dashboard/PowerBI_Presentation_Boost.bat`](./04_PowerBI_Dashboard/PowerBI_Presentation_Boost.bat) after opening Power BI to assign High-Performance GPU & CPU priority for smooth live presentation transitions.
 3. **SQL Server Star Schema Verification:**
    - Load the 7 CSVs from [`./01_Dataset/`](./01_Dataset/) into SQL Server database `DepiTrainUKTeam4` and execute [`./02_SQL_Database/UK_Railway_Star_Schema.sql`](./02_SQL_Database/UK_Railway_Star_Schema.sql) to validate row counts, all 11 foreign keys, and exact KPI parity against Power BI.
 
