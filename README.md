@@ -20,6 +20,9 @@
 <a href="./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix">
   <img src="https://img.shields.io/badge/Power_BI_Dashboard_(.pbix)-F2C811?style=for-the-badge&logo=powerbi&logoColor=050B16" alt="Power BI Dashboard (.pbix)"/>
 </a>
+<a href="https://drive.google.com/drive/folders/19c_T7P5lvMuxBU-KGk66JbKPP9Jswqc8" target="_blank">
+  <img src="https://img.shields.io/badge/Project_Files-Google_Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Project Files on Google Drive"/>
+</a>
 
 <br/><br/>
 
@@ -458,6 +461,7 @@ UK-Train-Rides/
 | :--- | :--- | :---: |
 | **Live Interactive Web Dashboard** | [`https://depi-data-analysis-team4.github.io/UK-Train-Rides/`](https://depi-data-analysis-team4.github.io/UK-Train-Rides/) | `GitHub Pages (HTML5 + SVG)` |
 | **GitHub Repository** | [`https://github.com/Depi-Data-Analysis-Team4/UK-Train-Rides`](https://github.com/Depi-Data-Analysis-Team4/UK-Train-Rides) | `Git Repo (main)` |
+| **Project Files — Google Drive** | [**Open UK Train Rides Team 4 Drive Folder**](https://drive.google.com/drive/folders/19c_T7P5lvMuxBU-KGk66JbKPP9Jswqc8) | `Google Drive Folder` |
 | **Official Documentation** | [`./05_Documentation/UK_Train_Analytics_Documentation.pdf`](./05_Documentation/UK_Train_Analytics_Documentation.pdf) · [`HTML`](./05_Documentation/UK_Train_Analytics_Documentation.html) | `PDF` · `HTML` |
 | **Executive Presentation** | [`./06_Presentation/UK_Train_Analytics_Presentation.pdf`](./06_Presentation/UK_Train_Analytics_Presentation.pdf) · [`HTML`](./06_Presentation/UK_Train_Analytics_Presentation.html) | `PDF` · `HTML` |
 | **Power BI Desktop Report** | [`./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix`](./04_PowerBI_Dashboard/UK_Rail_Executive_Intelligence.pbix) | `PBIX (PBIR + Deneb SVG)` |
