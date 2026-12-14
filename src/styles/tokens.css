@@ -1,0 +1,21 @@
+:root {
+  --bg: #050b16;
+  --bg-elevated: #091326;
+  --surface: rgba(11, 18, 32, 0.72);
+  --surface-strong: rgba(11, 18, 32, 0.92);
+  --border: rgba(148, 163, 184, 0.18);
+  --border-glow: rgba(56, 189, 248, 0.42);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-sky: #38bdf8;
+  --accent-emerald: #34d399;
+  --accent-amber: #ff7a1a;
+  --accent-rose: #fb7185;
+  --accent-violet: #a78bfa;
+
+  --font-inter: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-space: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, monospace;
+}
