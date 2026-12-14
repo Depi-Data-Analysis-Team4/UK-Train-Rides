@@ -9,7 +9,7 @@
 <br/>
 
 <a href="https://depi-data-analysis-team4.github.io/UK-Train-Rides/">
-  <img src="https://img.shields.io/badge/Launch_Live_Web_Dashboard-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=050B16" alt="Launch Live Web Dashboard"/>
+  <img src="https://img.shields.io/badge/Live_Interactive_Dashboard-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=050B16" alt="Live Interactive Dashboard"/>
 </a>
 <a href="./05_Documentation/UK_Train_Analytics_Documentation.pdf">
   <img src="https://img.shields.io/badge/Official_Documentation_(PDF)-34D399?style=for-the-badge&logo=adobeacrobatreader&logoColor=050B16" alt="Official Documentation (PDF)"/>
